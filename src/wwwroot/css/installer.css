@@ -424,3 +424,23 @@ body.t2i-installer .installer-button-back:hover:not(:disabled) {
 body.t2i-installer .basic-button:disabled {
     opacity: 0.4;
 }
+
+/* Make the whole option card clickable: stretch the label's hit area over the card.
+   Links inside the card's description stay above it so they still work. */
+body.t2i-installer .form-group:not(.theme_preview) .form-check {
+    cursor: pointer;
+}
+body.t2i-installer .form-group:not(.theme_preview) .form-check-label::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    cursor: pointer;
+}
+body.t2i-installer .form-group:not(.theme_preview) .form-check .install_hint a {
+    position: relative;
+    z-index: 2;
+}
+body.t2i-installer .form-group:not(.theme_preview) .form-check-input {
+    z-index: 2;
+}
