@@ -211,6 +211,13 @@ function reviseBackendFeatureSet() {
     doAnyCompatFeature(currentModelHelper.curCompatClass == 'minimax-h3-image' ? [] : ['genmo-mochi-1', 'lightricks-ltx-video', 'hunyuan-video', 'nvidia-cosmos-1', `wan-21`, `wan-22`, 'kandinsky5-vidlite', 'kandinsky5-vidpro', 'minimax-h3'], 'text2video');
     doAnyCompatFeature(['ace-step-1_5', 'minimax-music-3', 'yue-2'], 'text2audio');
     doCompatFeature('ace-step-1_5', 'audio_ace_inputs');
+    // Exact match (not startsWith), as 'minimax-h3-image' is a separate model type that this flag does not cover.
+    if (currentModelHelper.curCompatClass == 'minimax-h3') {
+        addMe.push('minimax_h3');
+    }
+    else {
+        removeMe.push('minimax_h3');
+    }
     for (let changer of featureSetChangers) {
         let [add, remove] = changer();
         addMe.push(...add);

@@ -581,6 +581,17 @@ Prompt inputs all are labeled eg `Img 1: ...`, these numbers correctly correspon
 
 Note that the Ref model crunches its inputs a bit (they pass through the text encoder) so quality will suffer compared to use FL2VA with a dedicated first frame.
 
+### MiniMax H3 Optimizations
+
+With a MiniMax H3 model selected, the `Advanced Video` parameter group shows an `Install H3 Optimizations` button. This installs the third-party [Zironic/H3-Optimizations](<https://github.com/Zironic/H3-Optimizations>) ComfyUI custom nodes (ComfyUI restarts after the install).
+
+Once installed, an `H3 Optimizations` group appears inside `Advanced Video` (switch the group on to use it):
+
+- **H3 Memory Optimization** lowers peak VRAM without intentionally changing results. The defaults are recommended. Advanced options: Attention Memory Mode (`Lower VRAM (slower)` saves more), Precision Mode, QKV Streaming, and Activation Chunk Rows.
+- **H3 Sparse Attention** is faster (especially for long videos) but is a deliberate quality tradeoff. Start with the default `0.15` video budget and the Denser Early Ramp. The advanced sparse options (backend, token order, per-head budgets, early/late schedules) switch to the advanced node when any of them is enabled.
+
+These apply to the main model and also to H3 used as the video model of Image To Video. Not covered: the pack's `H3 VSA Attention (FastH3)` and `H3 AIMDO Residency Limiter` nodes (VSA-trained checkpoints and diagnostics only), and MiniMax H3 Image models.
+
 ### MiniMax H3 Image Generation
 
 You can generate images with MiniMax H3 in Swarm by just setting Frames to `2`. This similar to other video models, with a key exception: H3 will actually generate 5 frames, and then discard 4. While direct single-frame generation is possible in H3, quality suffers severely as it is not a trained case.

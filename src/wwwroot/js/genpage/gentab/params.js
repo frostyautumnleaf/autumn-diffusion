@@ -987,6 +987,12 @@ function genInputs(delay_final = false) {
         if (advancedVideoGroup && !currentBackendFeatureSet.includes('frameinterps')) {
             advancedVideoGroup.append(createDiv(`video_install_frameinterps`, 'keep_group_visible', `<button class="basic-button" onclick="installFeatureById('frame_interpolation', 'video_install_frameinterps')">Install Frame Interpolation</button>`));
         }
+        if (advancedVideoGroup && !currentBackendFeatureSet.includes('h3_optimizations')) {
+            // Only shown while a MiniMax H3 model is selected, see the 'minimax_h3' flag in reviseBackendFeatureSet and the visibility handling in hideUnsupportableParams.
+            let h3InstallDiv = createDiv(`video_install_h3_optimizations`, 'keep_group_visible', `<button class="basic-button" title="Installs the H3-Optimizations ComfyUI nodes (memory and sparse attention optimizations for MiniMax H3)" onclick="installFeatureById('h3_optimizations', 'video_install_h3_optimizations')">Install H3 Optimizations</button>`);
+            h3InstallDiv.style.display = currentBackendFeatureSet.includes('minimax_h3') ? '' : 'none';
+            advancedVideoGroup.append(h3InstallDiv);
+        }
         for (let runnable of postParamBuildSteps) {
             runnable();
         }
@@ -1447,6 +1453,15 @@ function hideUnsupportableParams() {
     let videoFrameInterpInstallButton = document.getElementById('video_install_frameinterps');
     if (videoFrameInterpInstallButton && currentBackendFeatureSet.includes('frameinterps')) {
         videoFrameInterpInstallButton.remove();
+    }
+    let h3OptimizationsInstallButton = document.getElementById('video_install_h3_optimizations');
+    if (h3OptimizationsInstallButton) {
+        if (currentBackendFeatureSet.includes('h3_optimizations')) {
+            h3OptimizationsInstallButton.remove();
+        }
+        else {
+            h3OptimizationsInstallButton.style.display = currentBackendFeatureSet.includes('minimax_h3') ? '' : 'none';
+        }
     }
     let filter = getRequiredElementById('main_inputs_filter').value.toLowerCase();
     let hideUnaltered = filter.includes('<unaltered>');

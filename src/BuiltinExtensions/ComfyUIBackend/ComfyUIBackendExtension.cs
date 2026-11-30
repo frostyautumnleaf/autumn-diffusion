@@ -69,6 +69,7 @@ public class ComfyUIBackendExtension : Extension
         ["TeaCache"] = "teacache",
         ["TeaCacheForVidGen"] = "teacache",
         ["TeaCacheForImgGen"] = "teacache_oldvers",
+        ["H3MemoryOptimization"] = "h3_optimizations",
         ["OverrideCLIPDevice"] = "set_clip_device"
     };
 
@@ -126,6 +127,11 @@ public class ComfyUIBackendExtension : Extension
         {
             FeaturesSupported.UnionWith(["teacache"]);
             FeaturesDiscardIfNotFound.UnionWith(["teacache"]);
+        }
+        if (Directory.Exists($"{FilePath}DLNodes/H3-Optimizations"))
+        {
+            FeaturesSupported.UnionWith(["h3_optimizations"]);
+            FeaturesDiscardIfNotFound.UnionWith(["h3_optimizations"]);
         }
         T2IParamTypes.ConcatDropdownValsClean(ref UpscalerModels, InternalListModelsFor("upscale_models", true).Select(u => $"model-{u}///Model: {u}"));
         T2IParamTypes.ConcatDropdownValsClean(ref UpscalerModels, InternalListModelsFor("latent_upscale_models", true).Select(u => $"latentmodel-{u}///Latent Model: {u}"));
@@ -625,6 +631,21 @@ public class ComfyUIBackendExtension : Extension
 
     public static T2IParamGroup GroupSeedVR;
 
+    /// <summary>Group for the optional H3-Optimizations custom nodes (MiniMax H3 only).</summary>
+    public static T2IParamGroup GroupH3Optimizations;
+
+    /// <summary>Parameters for the H3-Optimizations nodes. 'H3MemoryOptimization' and 'H3SparseAttention' are always sent when the group is enabled, so their presence marks the group as on.</summary>
+    public static T2IRegisteredParam<bool> H3MemoryOptimization, H3SparseAttention, H3SparseDenserEarly;
+
+    /// <summary>String parameters for the H3-Optimizations nodes.</summary>
+    public static T2IRegisteredParam<string> H3AttentionMemoryMode, H3PrecisionMode, H3QKVStreaming, H3SparseBackend, H3SparseEarlySchedule, H3SparseTokenOrder, H3SparseHeadBudgets;
+
+    /// <summary>Integer parameters for the H3-Optimizations nodes.</summary>
+    public static T2IRegisteredParam<int> H3ChunkRows, H3SparseEarlySteps, H3SparseLateSteps;
+
+    /// <summary>Floating point parameters for the H3-Optimizations nodes.</summary>
+    public static T2IRegisteredParam<double> H3SparseBudget, H3SparseEarlyKV, H3SparseLateKV;
+
     public static T2IParamGroup GroupVideoContextWindow;
 
     public static T2IRegisteredParam<string>[] ControlNetPreprocessorParams = new T2IRegisteredParam<string>[3], ControlNetUnionTypeParams = new T2IRegisteredParam<string>[3];
@@ -871,6 +892,59 @@ public class ComfyUIBackendExtension : Extension
             ));
         UseSparseAttention = T2IParamTypes.Register<string>(new("Use Sparse Attention", "Apply block-sparse attention to speed up generation with large inputs (especially video model such as H3).\nSol-Attn (adaptive tau) (TODO: Explain this) a training-free adaptive threshold (good general default).\n'Top-K (SLA)' (TODO: Explain this)\n'VSA' is Video Sparse Attention, (TODO: Explain this) only for VSA trained models.",
             "None", IgnoreIf: "None", Group: T2IParamTypes.GroupAdvancedModelAddons, IsAdvanced: true, Toggleable: true, GetValues: (_) => ["None", "sol///Sol-Attn", "topk///Top-K (SLA)", "vsa///VSA"], OrderPriority: 42
+            ));
+        // ================================================ H3 Optimizations ================================================
+        GroupH3Optimizations = new T2IParamGroup("H3 Optimizations", Toggles: true, Open: false, OrderPriority: 40, Parent: T2IParamTypes.GroupAdvancedVideo,
+            Description: "Optional memory and sparse-attention optimizations for MiniMax H3, from the third-party <a target=\"_blank\" href=\"https://github.com/Zironic/H3-Optimizations\">H3-Optimizations</a> ComfyUI nodes.\nMemory Optimization lowers peak VRAM without intentionally changing results. Sparse Attention is faster but trades some quality.");
+        string h3Flags = "h3_optimizations,minimax_h3";
+        H3MemoryOptimization = T2IParamTypes.Register<bool>(new("H3 Memory Optimization", "Reduces peak VRAM use for MiniMax H3 by processing compatible work in smaller pieces and releasing temporary data earlier.\nIt is designed to preserve the model's computation, so the defaults are recommended for most users.",
+            "true", FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 1, DoNotPreview: true
+            ));
+        H3AttentionMemoryMode = T2IParamTypes.Register<string>(new("H3 Attention Memory Mode", "'Standard' prioritizes speed.\n'Lower VRAM (slower)' avoids retaining the full value tensor to reduce peak memory further, at some cost in speed (and slightly different quantization on INT8 attention).",
+            "Standard", FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 2, IsAdvanced: true, DoNotPreview: true, GetValues: (_) => ["Standard", "Lower VRAM (slower)"]
+            ));
+        H3PrecisionMode = T2IParamTypes.Register<string>(new("H3 Precision Mode", "'Auto' preserves floating checkpoints and keeps supported quantized formats native (recommended).\n'BF16' materializes supported weights as BF16.\n'Preserve native' never introduces a new conversion.\n'Force quant' keeps quantized checkpoints native and converts floating H3 linears once to ConvRot-256 INT8 (can temporarily need close to two copies of the weights in system memory).",
+            "Auto", FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 3, IsAdvanced: true, DoNotPreview: true, GetValues: (_) => ["Auto", "BF16", "Preserve native", "Force quant"]
+            ));
+        H3QKVStreaming = T2IParamTypes.Register<string>(new("H3 QKV Streaming", "'Auto' keeps the selected dense attention and adds a compatible bounded Q/K/V carrier (recommended).\n'Off' disables QKV streaming.\n'Forced' explicitly allows replacing dense attention with full-density Kitchen attention.",
+            "Auto", FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 4, IsAdvanced: true, DoNotPreview: true, GetValues: (_) => ["Off", "Auto", "Forced"]
+            ));
+        H3ChunkRows = T2IParamTypes.Register<int>(new("H3 Activation Chunk Rows", "Maximum token rows processed by one MLP or FinalLayer chunk.\nLarger chunks may be faster but use more activation memory. The default is the normal recommendation.",
+            "4096", Min: 256, Max: 65536, Step: 256, FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 5, IsAdvanced: true, DoNotPreview: true
+            ));
+        H3SparseAttention = T2IParamTypes.Register<bool>(new("H3 Sparse Attention", "Removes some video-to-video attention connections for MiniMax H3 to make generation faster, especially for longer videos.\nThis is a deliberate quality tradeoff: lower budgets are faster but can affect prompt adherence, motion, or detail. Text, reference, and audio attention stays dense.\nNot for VSA-trained (FastH3) checkpoints.",
+            "false", FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 10, DoNotPreview: true
+            ));
+        H3SparseBudget = T2IParamTypes.Register<double>(new("H3 Sparse Video Budget", "Fraction of video attention connections to keep (when H3 Sparse Attention is enabled).\nLower is faster but more likely to change the result. 1 keeps everything.\nThe default of 0.15 is the recommended starting point.",
+            "0.15", Min: 0.01, Max: 1, Step: 0.01, ViewType: ParamViewType.SLIDER, FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 11, DoNotPreview: true, DependNonDefault: H3SparseAttention.Type.ID
+            ));
+        H3SparseDenserEarly = T2IParamTypes.Register<bool>(new("H3 Sparse Denser Early Ramp", "Starts sampling with at least 50% video attention, then gradually reduces toward the selected budget.\nH3 is especially sensitive to reduced attention while the scene is being established, so this is recommended.\nIgnored if any of the advanced sparse options below are enabled (they use their own early schedule).",
+            "true", FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 12, DoNotPreview: true, DependNonDefault: H3SparseAttention.Type.ID
+            ));
+        H3SparseBackend = T2IParamTypes.Register<string>(new("H3 Sparse Backend", "Which sparse attention kernel to use. Enabling this switches to the advanced sparse node, and the chosen backend is a hard requirement (it errors instead of falling back).\nThe default 'Kitchen INT8 64Q x 32KV (Quality)' is recommended.",
+            "Kitchen INT8 64Q x 32KV (Quality)", FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 13, IsAdvanced: true, Toggleable: true, DoNotPreview: true,
+            GetValues: (_) => ["Kitchen INT8 64Q x 32KV (Quality)", "Kitchen INT8 64Q x 64KV (Quality)", "Kitchen INT8 64Q x 128KV (Faster)", "FROST BF16 64Q x 64KV (SM89)", "Sparse Sage (GPU-specific geometry)", "BF16 Triton 64Q x 64KV", "FP8 FlexAttention 64Q x 64KV"]
+            ));
+        H3SparseTokenOrder = T2IParamTypes.Register<string>(new("H3 Sparse Token Order", "How target-video tokens are ordered into attention tiles.\n'1x8x8' is the measured default. The other geometries are experimental. 'Raster (stock H3 order)' restores the unchanged H3 order.",
+            "1x8x8", FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 14, IsAdvanced: true, Toggleable: true, DoNotPreview: true, GetValues: (_) => ["1x8x8", "1x16x4", "4x4x4", "Raster (stock H3 order)"]
+            ));
+        H3SparseHeadBudgets = T2IParamTypes.Register<string>(new("H3 Sparse Per-Head Budgets", "'Calibrated' gives each attention head its own share of a layer's budget from a bundled calibration, at the same total compute (default).\n'Off' uses one shared budget for every head.\nOnly affects the default Kitchen 64Q x 32KV backend with the 1x8x8 token order.",
+            "Calibrated", FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 15, IsAdvanced: true, Toggleable: true, DoNotPreview: true, GetValues: (_) => ["Calibrated", "Off"]
+            ));
+        H3SparseEarlySchedule = T2IParamTypes.Register<string>(new("H3 Sparse Early Schedule", "'Ramp' starts at Early KV and moves linearly toward the video budget over the early steps.\n'Hold' keeps Early KV constant for the early steps.",
+            "Ramp", FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 16, IsAdvanced: true, Toggleable: true, DoNotPreview: true, GetValues: (_) => ["Ramp", "Hold"]
+            ));
+        H3SparseEarlySteps = T2IParamTypes.Register<int>(new("H3 Sparse Early Steps", "How many opening sampler steps use the early budget schedule. 0 disables the early schedule.",
+            "8", Min: 0, Max: 100, Step: 1, FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 17, IsAdvanced: true, Toggleable: true, DoNotPreview: true
+            ));
+        H3SparseEarlyKV = T2IParamTypes.Register<double>(new("H3 Sparse Early KV", "Video attention budget at the start of the early schedule. Higher preserves prompt/timeline adherence at the cost of speed.",
+            "0.68", Min: 0.01, Max: 1, Step: 0.01, ViewType: ParamViewType.SLIDER, FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 18, IsAdvanced: true, Toggleable: true, DoNotPreview: true
+            ));
+        H3SparseLateSteps = T2IParamTypes.Register<int>(new("H3 Sparse Late Steps", "How many final sampler steps use the late budget. The default of 0 disables it.",
+            "0", Min: 0, Max: 100, Step: 1, FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 19, IsAdvanced: true, Toggleable: true, DoNotPreview: true
+            ));
+        H3SparseLateKV = T2IParamTypes.Register<double>(new("H3 Sparse Late KV", "Video attention budget used for the late steps. Higher keeps more exact attention at the cost of speed.",
+            "0.5", Min: 0.01, Max: 1, Step: 0.01, ViewType: ParamViewType.SLIDER, FeatureFlag: h3Flags, Group: GroupH3Optimizations, Permission: Permissions.ParamVideo, OrderPriority: 20, IsAdvanced: true, Toggleable: true, DoNotPreview: true
             ));
         SetClipDevice = T2IParamTypes.Register<string>(new("Set CLIP Device", "Override the hardware device that text encoders run on.",
             "cpu", FeatureFlag: "set_clip_device", Group: T2IParamTypes.GroupAdvancedModelAddons, IsAdvanced: true, Toggleable: true, GetValues: (_) => SetClipDevices, OrderPriority: 70

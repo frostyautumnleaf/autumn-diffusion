@@ -36,5 +36,6 @@ public static class InstallableFeatures
         RegisterInstallableFeature(new("ExtraModels", "extramodels", "https://github.com/city96/ComfyUI_ExtraModels", "city96", "This will install ExtraModels support developed by city96.\nDo you wish to install?"));
         RegisterInstallableFeature(new("Nunchaku", "nunchaku", "https://github.com/mit-han-lab/ComfyUI-nunchaku", "mit-han-lab"));
         RegisterInstallableFeature(new("TeaCache", "teacache", "https://github.com/welltop-cn/ComfyUI-TeaCache", "welltop-cn"));
+        RegisterInstallableFeature(new("H3 Optimizations", "h3_optimizations", "https://github.com/Zironic/H3-Optimizations", "Zironic", "This will install H3 Optimizations (memory and sparse-attention nodes for MiniMax H3), a third-party extension maintained by community developer 'Zironic'.\nIt requires a recent ComfyUI, and ComfyUI will be restarted after the install.\nWe cannot make any guarantees about it.\nDo you wish to install?"));
     }
 }

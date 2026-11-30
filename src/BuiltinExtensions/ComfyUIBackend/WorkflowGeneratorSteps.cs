@@ -446,6 +446,64 @@ public class WorkflowGeneratorSteps
                 string sparseNode = g.CreateNode("BlockSparseAttention", sparseInputs);
                 g.LoadingModel = [sparseNode, 0];
             }
+            if (g.IsMiniMaxH3() && g.Features.Contains("h3_optimizations"))
+            {
+                // Both nodes are always sent when the 'H3 Optimizations' group is enabled in the UI, so their presence marks the group as on.
+                // This runs for every H3 model load (including the Image To Video step's separate load), as these nodes patch the loaded model.
+                if (g.UserInput.TryGet(ComfyUIBackendExtension.H3MemoryOptimization, out bool h3Memory) && h3Memory)
+                {
+                    string h3MemoryNode = g.CreateNode("H3MemoryOptimization", new JObject()
+                    {
+                        ["model"] = g.LoadingModel,
+                        // 'fused_qkv', 'preserve_precision' and 'embedding_memory_mode' are legacy workflow slots the node requires but ignores.
+                        ["fused_qkv"] = "auto",
+                        ["mlp_memory"] = "auto",
+                        ["chunk_rows"] = g.UserInput.Get(ComfyUIBackendExtension.H3ChunkRows, 4096),
+                        ["preserve_precision"] = true,
+                        ["precision_mode"] = g.UserInput.Get(ComfyUIBackendExtension.H3PrecisionMode, "Auto"),
+                        ["qkv_streaming_mode"] = g.UserInput.Get(ComfyUIBackendExtension.H3QKVStreaming, "Auto"),
+                        ["embedding_memory_mode"] = "Auto",
+                        ["kitchen_v_memory_mode"] = g.UserInput.Get(ComfyUIBackendExtension.H3AttentionMemoryMode, "Standard")
+                    });
+                    g.LoadingModel = [h3MemoryNode, 0];
+                }
+                if (g.UserInput.TryGet(ComfyUIBackendExtension.H3SparseAttention, out bool h3Sparse) && h3Sparse)
+                {
+                    double h3Budget = g.UserInput.Get(ComfyUIBackendExtension.H3SparseBudget, 0.15);
+                    bool h3Advanced = g.UserInput.TryGet(ComfyUIBackendExtension.H3SparseBackend, out _) || g.UserInput.TryGet(ComfyUIBackendExtension.H3SparseTokenOrder, out _)
+                        || g.UserInput.TryGet(ComfyUIBackendExtension.H3SparseHeadBudgets, out _) || g.UserInput.TryGet(ComfyUIBackendExtension.H3SparseEarlySchedule, out _)
+                        || g.UserInput.TryGet(ComfyUIBackendExtension.H3SparseEarlySteps, out _) || g.UserInput.TryGet(ComfyUIBackendExtension.H3SparseEarlyKV, out _)
+                        || g.UserInput.TryGet(ComfyUIBackendExtension.H3SparseLateSteps, out _) || g.UserInput.TryGet(ComfyUIBackendExtension.H3SparseLateKV, out _);
+                    string h3SparseNode;
+                    if (h3Advanced)
+                    {
+                        // Defaults here match the Advanced node's own defaults, so only the options the user switched on differ.
+                        h3SparseNode = g.CreateNode("H3SparseAttentionAdvanced", new JObject()
+                        {
+                            ["model"] = g.LoadingModel,
+                            ["video_budget"] = h3Budget,
+                            ["early_steps"] = g.UserInput.Get(ComfyUIBackendExtension.H3SparseEarlySteps, 8),
+                            ["early_kv"] = g.UserInput.Get(ComfyUIBackendExtension.H3SparseEarlyKV, 41.0 / 60.0),
+                            ["late_steps"] = g.UserInput.Get(ComfyUIBackendExtension.H3SparseLateSteps, 0),
+                            ["late_kv"] = g.UserInput.Get(ComfyUIBackendExtension.H3SparseLateKV, 0.5),
+                            ["backend"] = g.UserInput.Get(ComfyUIBackendExtension.H3SparseBackend, "Kitchen INT8 64Q x 32KV (Quality)"),
+                            ["early_schedule"] = g.UserInput.Get(ComfyUIBackendExtension.H3SparseEarlySchedule, "Ramp"),
+                            ["video_token_order"] = g.UserInput.Get(ComfyUIBackendExtension.H3SparseTokenOrder, "1x8x8"),
+                            ["head_budgets"] = g.UserInput.Get(ComfyUIBackendExtension.H3SparseHeadBudgets, "Calibrated")
+                        });
+                    }
+                    else
+                    {
+                        h3SparseNode = g.CreateNode("H3SparseAttention", new JObject()
+                        {
+                            ["model"] = g.LoadingModel,
+                            ["video_budget"] = h3Budget,
+                            ["denser_early_late_steps"] = g.UserInput.Get(ComfyUIBackendExtension.H3SparseDenserEarly, true)
+                        });
+                    }
+                    g.LoadingModel = [h3SparseNode, 0];
+                }
+            }
             if (g.UserInput.TryGet(T2IParamTypes.TorchCompile, out string compileMode) && compileMode != "Disabled")
             {
                 string torchCompile = g.CreateNode("TorchCompileModel", new JObject()
