@@ -1,8 +1,8 @@
 /*
  * Minimal dark redesign of the Generate (Text2Image) page.
  * Everything is scoped under body.t2i-minimal, which Text2Image.cshtml sets, so other pages are untouched.
- * Layout geometry is deliberately left alone: layout.js measures and positions panels, so this sheet only changes
- * colour, surface, type, spacing inside panels, and control styling.
+ * Panel geometry is left alone: layout.js measures and positions panels at runtime, so this sheet changes
+ * colour, surfaces, type, spacing inside panels, and control styling only.
  */
 
 /* ---------- Tokens ---------- */
@@ -15,62 +15,67 @@
 }
 
 body.t2i-minimal {
-    --t2i-bg: #07080c;
-    --t2i-surface: rgba(15, 17, 24, 0.62);
-    --t2i-surface-solid: #11131a;
-    --t2i-surface-raised: rgba(255, 255, 255, 0.04);
-    --t2i-surface-hover: rgba(255, 255, 255, 0.08);
-    --t2i-border: rgba(255, 255, 255, 0.07);
-    --t2i-border-strong: rgba(255, 255, 255, 0.14);
-    --t2i-text: #e8eaf0;
-    --t2i-text-muted: #8b91a3;
-    --t2i-text-faint: #5a6073;
-    --t2i-radius: 14px;
-    --t2i-radius-sm: 9px;
-    /* State colours. The idle palette is overridden by data-t2i-state below. */
+    --t2i-bg: #09090c;
+    --t2i-card: rgba(17, 18, 24, 0.74);
+    --t2i-card-solid: #14151c;
+    --t2i-field: rgba(255, 255, 255, 0.035);
+    --t2i-field-hover: rgba(255, 255, 255, 0.065);
+    --t2i-field-active: rgba(255, 255, 255, 0.095);
+    --t2i-line: rgba(255, 255, 255, 0.065);
+    --t2i-line-strong: rgba(255, 255, 255, 0.13);
+    --t2i-text: #ededf2;
+    --t2i-text-2: #9ca1b2;
+    --t2i-text-3: #666b7e;
+    --t2i-radius: 16px;
+    --t2i-radius-md: 11px;
+    --t2i-radius-sm: 8px;
+    --t2i-font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    /* State colours. Overridden per activity state below. */
     --t2i-orb-a: #6366f1;
     --t2i-orb-b: #0ea5e9;
     --t2i-orb-c: #a855f7;
-    --t2i-accent: #6366f1;
+    --t2i-accent: #7c7ff6;
     --t2i-on-accent: #ffffff;
+    --t2i-ring: color-mix(in srgb, var(--t2i-accent) 45%, transparent);
 
-    /* Map the existing theme variables onto the new palette so every control inherits it. */
+    /* Map the existing theme variables onto this palette so every control inherits it. */
     --background: var(--t2i-bg);
-    --background-panel: var(--t2i-surface-solid);
-    --background-panel-subtle: var(--t2i-surface-raised);
-    --background-soft: var(--t2i-surface-raised);
-    --background-gray: var(--t2i-surface-raised);
+    --background-panel: var(--t2i-card-solid);
+    --background-panel-subtle: var(--t2i-field);
+    --background-soft: var(--t2i-field);
+    --background-gray: var(--t2i-field);
     --background-gray-danger: rgba(244, 63, 94, 0.12);
     --background-danger: rgba(244, 63, 94, 0.12);
-    --popup-back: var(--t2i-surface-solid);
+    --popup-back: var(--t2i-card-solid);
     --popup-front: var(--t2i-text);
     --text: var(--t2i-text);
     --text-color: var(--t2i-text);
-    --text-soft: var(--t2i-text-muted);
+    --text-soft: var(--t2i-text-2);
     --text-strong: #ffffff;
-    --light-border: var(--t2i-border);
-    --border-color: var(--t2i-border-strong);
-    --shadow: var(--t2i-border);
-    --button-border: var(--t2i-border-strong);
-    --button-background: rgba(255, 255, 255, 0.06);
-    --button-background-hover: rgba(255, 255, 255, 0.11);
-    --button-background-disabled: rgba(255, 255, 255, 0.03);
-    --button-foreground: var(--t2i-text-muted);
+    --light-border: var(--t2i-line);
+    --border-color: var(--t2i-line-strong);
+    --shadow: var(--t2i-line);
+    --button-border: var(--t2i-line-strong);
+    --button-background: var(--t2i-field);
+    --button-background-hover: var(--t2i-field-hover);
+    --button-background-disabled: var(--t2i-field);
+    --button-foreground: var(--t2i-text-2);
     --button-foreground-hover: #ffffff;
-    --button-foreground-disabled: var(--t2i-text-faint);
+    --button-foreground-disabled: var(--t2i-text-3);
     --button-text: var(--t2i-text);
     --button-shadow: none;
     --emphasis: var(--t2i-accent);
     --emphasis-soft: color-mix(in srgb, var(--t2i-accent) 70%, black);
     --emphasis-text: var(--t2i-on-accent);
     --qbutton: var(--t2i-accent);
-    --box-selected-background: color-mix(in srgb, var(--t2i-accent) 16%, transparent);
-    --box-selected-background-stronger: color-mix(in srgb, var(--t2i-accent) 24%, transparent);
-    --box-selected-border: color-mix(in srgb, var(--t2i-accent) 60%, transparent);
-    --box-selected-border-stronger: color-mix(in srgb, var(--t2i-accent) 80%, transparent);
+    --box-selected-background: color-mix(in srgb, var(--t2i-accent) 14%, transparent);
+    --box-selected-background-stronger: color-mix(in srgb, var(--t2i-accent) 22%, transparent);
+    --box-selected-border: color-mix(in srgb, var(--t2i-accent) 55%, transparent);
+    --box-selected-border-stronger: color-mix(in srgb, var(--t2i-accent) 75%, transparent);
     --star: #fbbf24;
     --range-track-color: rgba(255, 255, 255, 0.08);
-    --range-thumb-color: var(--t2i-text);
+    --range-thumb-color: #ffffff;
     --range-value-color: var(--t2i-accent);
     --toggle-background: rgba(255, 255, 255, 0.12);
     --toggle-thumb-color: #ffffff;
@@ -91,11 +96,12 @@ body.t2i-minimal {
 
     background-color: var(--t2i-bg);
     color: var(--t2i-text);
-    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    font-size: 13.5px;
+    font-family: var(--t2i-font);
+    font-size: 13px;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    --bs-body-font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --bs-body-font-family: var(--t2i-font);
 }
 
 /* Activity states. Set by t2i_ambient.js on the body. */
@@ -103,21 +109,21 @@ body.t2i-minimal[data-t2i-state="generating"] {
     --t2i-orb-a: #f59e0b;
     --t2i-orb-b: #f97316;
     --t2i-orb-c: #ec4899;
-    --t2i-accent: #f59e0b;
+    --t2i-accent: #f5a524;
     --t2i-on-accent: #1a1204;
 }
 body.t2i-minimal[data-t2i-state="success"] {
     --t2i-orb-a: #10b981;
     --t2i-orb-b: #14b8a6;
     --t2i-orb-c: #38bdf8;
-    --t2i-accent: #10b981;
+    --t2i-accent: #2dd4a0;
     --t2i-on-accent: #03140e;
 }
 body.t2i-minimal[data-t2i-state="error"] {
     --t2i-orb-a: #f43f5e;
     --t2i-orb-b: #ef4444;
     --t2i-orb-c: #fb7185;
-    --t2i-accent: #f43f5e;
+    --t2i-accent: #fb5776;
     --t2i-on-accent: #ffffff;
 }
 
@@ -133,56 +139,56 @@ body.t2i-minimal .t2i-orbs {
 body.t2i-minimal .t2i-orb {
     position: absolute;
     border-radius: 50%;
-    opacity: 0.8;
-    filter: blur(64px);
+    opacity: 0.72;
+    filter: blur(88px);
     will-change: transform;
-    background: radial-gradient(circle at 50% 50%, var(--orb) 0%, transparent 68%);
-    /* Registering --orb as a colour lets the orb colour cross-fade when the state changes. */
+    background: radial-gradient(circle at 50% 50%, var(--orb) 0%, transparent 70%);
+    /* Animating the registered --orb property cross-fades the colour when the state changes. */
     transition: --orb 1.6s ease, opacity 1.2s ease;
 }
 body.t2i-minimal .t2i-orb-1 {
     --orb: var(--t2i-orb-a);
-    width: 48vmax;
-    height: 48vmax;
-    left: -14vmax;
-    top: -18vmax;
-    animation: t2i-orb-drift-1 28s ease-in-out infinite alternate;
+    width: 52vmax;
+    height: 52vmax;
+    left: -18vmax;
+    top: -22vmax;
+    animation: t2i-orb-drift-1 30s ease-in-out infinite alternate;
 }
 body.t2i-minimal .t2i-orb-2 {
     --orb: var(--t2i-orb-b);
-    width: 42vmax;
-    height: 42vmax;
-    right: -16vmax;
-    top: 14vh;
-    animation: t2i-orb-drift-2 34s ease-in-out infinite alternate;
+    width: 44vmax;
+    height: 44vmax;
+    right: -14vmax;
+    top: -8vh;
+    animation: t2i-orb-drift-2 36s ease-in-out infinite alternate;
 }
 body.t2i-minimal .t2i-orb-3 {
     --orb: var(--t2i-orb-c);
-    width: 36vmax;
-    height: 36vmax;
-    left: 34vw;
-    bottom: -22vmax;
-    animation: t2i-orb-drift-3 40s ease-in-out infinite alternate;
+    width: 40vmax;
+    height: 40vmax;
+    left: 26vw;
+    bottom: -26vmax;
+    animation: t2i-orb-drift-3 42s ease-in-out infinite alternate;
 }
 body.t2i-minimal[data-t2i-state="generating"] .t2i-orb {
-    opacity: 0.85;
-    animation-duration: 12s;
+    opacity: 0.9;
+    animation-duration: 14s;
 }
 body.t2i-minimal[data-t2i-state="error"] .t2i-orb {
-    opacity: 0.75;
+    opacity: 0.7;
 }
 
 @keyframes t2i-orb-drift-1 {
     from { transform: translate3d(0, 0, 0) scale(1); }
-    to { transform: translate3d(10vw, 8vh, 0) scale(1.12); }
+    to { transform: translate3d(12vw, 9vh, 0) scale(1.1); }
 }
 @keyframes t2i-orb-drift-2 {
     from { transform: translate3d(0, 0, 0) scale(1); }
-    to { transform: translate3d(-12vw, 10vh, 0) scale(0.92); }
+    to { transform: translate3d(-10vw, 12vh, 0) scale(0.92); }
 }
 @keyframes t2i-orb-drift-3 {
-    from { transform: translate3d(0, 0, 0) scale(0.95); }
-    to { transform: translate3d(-8vw, -12vh, 0) scale(1.1); }
+    from { transform: translate3d(0, 0, 0) scale(0.96); }
+    to { transform: translate3d(-9vw, -10vh, 0) scale(1.08); }
 }
 @media (prefers-reduced-motion: reduce) {
     body.t2i-minimal .t2i-orb {
@@ -190,54 +196,82 @@ body.t2i-minimal[data-t2i-state="error"] .t2i-orb {
     }
 }
 
-/* ---------- Top navigation ---------- */
+/* ---------- Header: brand and page tabs ---------- */
 
-body.t2i-minimal .nav-tabs {
-    background-color: transparent;
+body.t2i-minimal > .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 48px;
+    padding: 0 16px;
+    background: transparent;
     background-image: none;
     border: none;
     font-size: 13px;
     margin-bottom: 0;
-}
-body.t2i-minimal > .nav-tabs {
-    padding: 8px 14px 0;
-    gap: 2px;
     position: relative;
     z-index: 2;
 }
+body.t2i-minimal > .nav-tabs::before {
+    content: 'Autumn Diffusion';
+    font-weight: 650;
+    font-size: 13.5px;
+    letter-spacing: -0.01em;
+    color: var(--t2i-text);
+    padding-left: 16px;
+    margin-right: 20px;
+    background: radial-gradient(circle at 4px 50%, var(--t2i-accent) 3.5px, transparent 4.5px) no-repeat;
+    transition: background 0.6s;
+}
 body.t2i-minimal .nav-tabs .nav-link {
-    color: var(--t2i-text-muted);
+    color: var(--t2i-text-2);
     background: transparent;
     border: none;
-    border-radius: 8px;
-    padding: 6px 12px;
+    border-radius: var(--t2i-radius-sm);
+    padding: 7px 13px;
     font-weight: 500;
-    font-size: 13.5px;
+    font-size: 13px;
     transition: color 0.2s, background-color 0.2s;
 }
 body.t2i-minimal .nav-tabs .nav-link:hover {
     color: var(--t2i-text);
-    background-color: var(--t2i-surface-raised);
+    background-color: var(--t2i-field-hover);
 }
 body.t2i-minimal > .nav-tabs .nav-link.active {
     color: var(--t2i-text);
-    background-color: var(--t2i-surface-hover);
-    box-shadow: inset 0 -2px 0 var(--t2i-accent);
+    background-color: var(--t2i-field-active);
 }
 
-/* Sub-tabs inside panels: quiet underline tabs. */
+/* ---------- Panel titles and sub-tabs ---------- */
+
 body.t2i-minimal .swarm-gen-tab-subnav {
-    padding: 0 8px;
-    border-bottom: 1px solid var(--t2i-border);
+    display: flex;
+    align-items: stretch;
+    height: 40px;
     margin-bottom: 0;
-    gap: 2px;
+    padding: 0 14px;
+    gap: 14px;
+    border-bottom: 1px solid var(--t2i-line);
+    background: transparent;
 }
 body.t2i-minimal .swarm-gen-tab-subnav .nav-link {
-    font-size: 12.5px;
-    padding: 9px 10px 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 2px;
+    border: none;
     border-radius: 0;
     background: transparent;
+    color: var(--t2i-text-3);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     box-shadow: inset 0 -2px 0 transparent;
+    transition: color 0.2s, box-shadow 0.2s;
+}
+body.t2i-minimal .swarm-gen-tab-subnav .nav-link:hover {
+    color: var(--t2i-text-2);
+    background: transparent;
 }
 body.t2i-minimal .swarm-gen-tab-subnav .nav-link.active {
     color: var(--t2i-text);
@@ -258,9 +292,9 @@ body.t2i-minimal .current_image_wrapbox {
 body.t2i-minimal .input-sidebar,
 body.t2i-minimal .current_image_batch,
 body.t2i-minimal .t2i-bottom-bar {
-    background-color: var(--t2i-surface) !important;
+    background-color: var(--t2i-card) !important;
     background-image: none !important;
-    border: 1px solid var(--t2i-border);
+    border: 1px solid var(--t2i-line);
     border-radius: var(--t2i-radius);
 }
 body.t2i-minimal .input-sidebar .tab-content,
@@ -273,60 +307,67 @@ body.t2i-minimal .splitter-bar {
     box-shadow: none !important;
 }
 body.t2i-minimal .splitter-bar:hover {
-    background-color: color-mix(in srgb, var(--t2i-accent) 55%, transparent) !important;
+    background-color: color-mix(in srgb, var(--t2i-accent) 50%, transparent) !important;
     box-shadow: none !important;
 }
 body.t2i-minimal .t2i-split-quickbutton {
-    color: var(--t2i-text-muted);
+    color: var(--t2i-text-3);
+    width: 22px;
+    height: 22px;
+    line-height: 20px;
+    font-size: 14px;
+    text-align: center;
+    border: 1px solid var(--t2i-line);
     border-radius: 6px;
+    background: var(--t2i-card-solid);
 }
 body.t2i-minimal .t2i-split-quickbutton:hover {
-    background-color: var(--t2i-surface-hover);
     color: var(--t2i-text);
+    background-color: var(--t2i-field-hover);
 }
 
-/* ---------- Left inputs panel ---------- */
+/* ---------- Left: parameters ---------- */
 
 body.t2i-minimal .main_inputs_area_wrapper {
-    padding: 14px 16px 14px 16px !important;
+    padding: 12px 16px 14px 16px !important;
 }
 body.t2i-minimal .main_inputs_filter {
-    background-color: var(--t2i-surface-raised);
-    border: 1px solid var(--t2i-border) !important;
-    border-radius: var(--t2i-radius-sm) !important;
-    padding: 7px 12px;
-    margin-bottom: 10px;
+    background-color: var(--t2i-field);
+    border: 1px solid var(--t2i-line) !important;
+    border-radius: var(--t2i-radius-md) !important;
+    padding: 8px 12px;
+    margin-bottom: 8px;
     color: var(--t2i-text);
+    font-size: 13px;
+}
+body.t2i-minimal .main_inputs_filter::placeholder {
+    color: var(--t2i-text-3);
 }
 body.t2i-minimal .main_inputs_filter:focus {
-    border-color: color-mix(in srgb, var(--t2i-accent) 60%, transparent) !important;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--t2i-accent) 16%, transparent);
+    border-color: var(--t2i-ring) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--t2i-accent) 14%, transparent);
     outline: none;
 }
 body.t2i-minimal .advanced_input_checkbox {
     background-color: transparent;
-    color: var(--t2i-text-muted);
-    font-size: 12.5px;
+    color: var(--t2i-text-3);
+    font-size: 12px;
 }
 body.t2i-minimal .input-group {
     background-color: transparent;
     border: none;
-    border-top: 1px solid var(--t2i-border);
+    border-top: 1px solid var(--t2i-line);
     border-radius: 0;
     margin-top: 0;
     margin-bottom: 0;
     padding-top: 2px;
     max-width: none;
 }
-body.t2i-minimal .input-group.input-group-closed {
-    border-top: 1px solid var(--t2i-border);
-    background-color: transparent;
-}
 body.t2i-minimal .input-group .input-group-header {
     color: var(--t2i-text);
     font-size: 13px;
     font-weight: 600;
-    padding: 9px 2px;
+    padding: 10px 2px 9px;
 }
 body.t2i-minimal .input-group .input-group-header:hover {
     color: #ffffff;
@@ -334,12 +375,14 @@ body.t2i-minimal .input-group .input-group-header:hover {
 body.t2i-minimal .input-group .auto-symbol {
     background: transparent;
     box-shadow: none;
-    color: var(--t2i-text-faint) !important;
+    color: var(--t2i-text-3) !important;
     border-radius: 4px;
     width: 18px;
+    margin-right: 6px;
+    font-size: 11px;
 }
 body.t2i-minimal .input-group .input-group-header:hover .auto-symbol {
-    background-color: var(--t2i-surface-hover);
+    background-color: var(--t2i-field-hover);
     color: var(--t2i-text) !important;
 }
 body.t2i-minimal .input-group-header-activated .auto-symbol {
@@ -351,19 +394,19 @@ body.t2i-minimal .input-group.input-group-open .input-group-content {
     border-radius: 0 !important;
 }
 body.t2i-minimal .input-group .input-group-content {
-    padding-bottom: 8px;
+    padding: 0 0 10px 0;
 }
 body.t2i-minimal .input-group .input-group-content > div {
-    padding: 4px 2px;
+    padding: 5px 2px;
 }
-body.t2i-minimal .input-group .auto-input-name,
-body.t2i-minimal .auto-input-name {
-    color: var(--t2i-text-muted);
+body.t2i-minimal .auto-input-name,
+body.t2i-minimal .input-group .auto-input-name {
+    color: var(--t2i-text-2);
     font-size: 12.5px;
-    font-weight: 500;
+    font-weight: 450;
 }
 body.t2i-minimal .auto-input-description {
-    color: var(--t2i-text-faint);
+    color: var(--t2i-text-3);
 }
 
 /* Inputs, dropdowns, number boxes */
@@ -375,17 +418,18 @@ body.t2i-minimal .form-control,
 body.t2i-minimal .form-select,
 body.t2i-minimal .current_model_view,
 body.t2i-minimal select {
-    background-color: var(--t2i-surface-raised);
+    background-color: var(--t2i-field);
     color: var(--t2i-text);
-    border: 1px solid var(--t2i-border);
+    border: 1px solid var(--t2i-line);
     border-radius: var(--t2i-radius-sm);
+    font-size: 12.5px;
     transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
 }
 body.t2i-minimal .auto-text:hover,
 body.t2i-minimal .auto-dropdown:hover,
 body.t2i-minimal .input-group input[type="number"]:hover,
 body.t2i-minimal select:hover {
-    background-color: var(--t2i-surface-hover);
+    background-color: var(--t2i-field-hover);
 }
 body.t2i-minimal .auto-text:focus,
 body.t2i-minimal .auto-dropdown:focus,
@@ -394,8 +438,8 @@ body.t2i-minimal .input-group input[type="number"]:focus,
 body.t2i-minimal .form-control:focus,
 body.t2i-minimal select:focus {
     outline: none;
-    border-color: color-mix(in srgb, var(--t2i-accent) 60%, transparent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--t2i-accent) 16%, transparent);
+    border-color: var(--t2i-ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--t2i-accent) 14%, transparent);
 }
 body.t2i-minimal .auto-text,
 body.t2i-minimal .input-group .auto-text {
@@ -403,31 +447,31 @@ body.t2i-minimal .input-group .auto-text {
     padding: 6px 10px !important;
 }
 body.t2i-minimal .auto-dropdown option {
-    background-color: var(--t2i-surface-solid);
+    background-color: var(--t2i-card-solid);
     color: var(--t2i-text);
 }
 body.t2i-minimal .auto-input-prompt-tokencount {
-    color: var(--t2i-text-faint);
+    color: var(--t2i-text-3);
 }
 
-/* Sliders */
+/* Sliders: thin track, white thumb with an accent ring */
 body.t2i-minimal .auto-slider-range-wrapper {
     background: linear-gradient(to right, var(--t2i-accent) 0%, var(--t2i-accent) var(--range-value), rgba(255, 255, 255, 0.08) var(--range-value), rgba(255, 255, 255, 0.08) 100%);
     box-shadow: none;
     border-radius: 999px;
     height: 3px;
-    margin-top: 12px;
-    margin-bottom: 12px;
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
 body.t2i-minimal .auto-slider-range::-webkit-slider-thumb {
     background: #ffffff;
     border: 2px solid var(--t2i-accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--t2i-accent) 18%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--t2i-accent) 16%, transparent);
 }
 body.t2i-minimal .auto-slider-range::-moz-range-thumb {
     background: #ffffff;
     border: 2px solid var(--t2i-accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--t2i-accent) 18%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--t2i-accent) 16%, transparent);
 }
 
 /* Checkboxes and toggles */
@@ -436,35 +480,35 @@ body.t2i-minimal .form-check-input:checked {
     border-color: var(--t2i-accent);
 }
 body.t2i-minimal .form-check-input:focus {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--t2i-accent) 18%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--t2i-accent) 16%, transparent);
 }
 
 /* Select2 */
 body.t2i-minimal .select2-container--bootstrap-5 .select2-selection {
-    background-color: var(--t2i-surface-raised);
-    border: 1px solid var(--t2i-border);
+    background-color: var(--t2i-field);
+    border: 1px solid var(--t2i-line);
     border-radius: var(--t2i-radius-sm);
 }
 body.t2i-minimal .select2-container--bootstrap-5 .select2-dropdown {
-    background-color: var(--t2i-surface-solid);
-    border: 1px solid var(--t2i-border-strong);
-    border-radius: 10px;
+    background-color: var(--t2i-card-solid);
+    border: 1px solid var(--t2i-line-strong);
+    border-radius: 12px;
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
 }
 
 /* ---------- Buttons ---------- */
 
 body.t2i-minimal .basic-button {
-    background-color: var(--t2i-surface-raised);
+    background-color: var(--t2i-field);
     color: var(--t2i-text) !important;
-    border: 1px solid var(--t2i-border-strong);
-    border-radius: 9px;
+    border: 1px solid var(--t2i-line-strong);
+    border-radius: var(--t2i-radius-sm);
     font-weight: 500;
     box-shadow: none !important;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
 }
 body.t2i-minimal .basic-button:hover {
-    background-color: var(--t2i-surface-hover);
+    background-color: var(--t2i-field-hover);
     color: #ffffff !important;
 }
 body.t2i-minimal .basic-button:active {
@@ -477,16 +521,16 @@ body.t2i-minimal .basic-button.btn-primary {
     transition: background-color 0.6s, color 0.6s;
 }
 body.t2i-minimal .basic-button.btn-primary:hover {
-    background-color: color-mix(in srgb, var(--t2i-accent) 82%, white) !important;
+    background-color: color-mix(in srgb, var(--t2i-accent) 85%, white) !important;
 }
 body.t2i-minimal .basic-button:disabled {
     background-color: transparent;
-    color: var(--t2i-text-faint) !important;
-    border-color: var(--t2i-border);
+    color: var(--t2i-text-3) !important;
+    border-color: var(--t2i-line);
 }
 body.t2i-minimal .text_button {
     background-color: transparent;
-    color: var(--t2i-text-muted);
+    color: var(--t2i-text-2);
     text-decoration: none;
 }
 body.t2i-minimal .text_button:hover {
@@ -494,99 +538,99 @@ body.t2i-minimal .text_button:hover {
 }
 body.t2i-minimal .refresh-button {
     background-color: transparent;
-    border-color: var(--t2i-border);
-    color: var(--t2i-text-muted);
+    border-color: var(--t2i-line);
+    color: var(--t2i-text-2);
 }
 body.t2i-minimal .refresh-button:hover {
-    background-color: var(--t2i-surface-hover);
+    background-color: var(--t2i-field-hover);
     color: var(--t2i-text);
 }
 
 /* Interrupt / danger */
 body.t2i-minimal .interrupt-button {
-    background-color: rgba(244, 63, 94, 0.16);
+    background-color: rgba(244, 63, 94, 0.14);
     color: #fda4af;
-    border: 1px solid rgba(244, 63, 94, 0.35);
-    border-radius: 9px;
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    border-radius: var(--t2i-radius-sm);
 }
 body.t2i-minimal .interrupt-button:hover {
-    background-color: rgba(244, 63, 94, 0.3);
+    background-color: rgba(244, 63, 94, 0.28);
     color: #ffffff;
 }
 body.t2i-minimal .interrupt-button-none {
     background-color: transparent;
-    opacity: 0.35;
+    opacity: 0.3;
 }
 
 /* ---------- Centre: image stage ---------- */
 
 body.t2i-minimal .current_image {
     border: none;
-    padding: 18px 18px 0 18px;
+    padding: 16px 20px 0 20px;
     background: transparent;
 }
 body.t2i-minimal .current-image-img {
     border-radius: var(--t2i-radius);
-    box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.85);
+    box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.9);
 }
 body.t2i-minimal .welcome_message {
-    color: var(--t2i-text-muted);
+    color: var(--t2i-text-2);
     font-size: 14px;
     line-height: 1.6;
-    padding: 24px 28px;
-    max-width: 60ch;
+    padding: 28px 28px;
+    max-width: 58ch;
 }
 body.t2i-minimal .current-image-data .param_view_block,
 body.t2i-minimal .param_view_block {
-    background-color: var(--t2i-surface-raised);
-    border: 1px solid var(--t2i-border);
+    background-color: var(--t2i-field);
+    border: 1px solid var(--t2i-line);
     border-radius: 6px;
-    color: var(--t2i-text-muted);
+    color: var(--t2i-text-2);
 }
 body.t2i-minimal .t2i-area-quicktools {
-    background-color: var(--t2i-surface);
-    border: 1px solid var(--t2i-border-strong);
+    background-color: var(--t2i-card-solid);
+    border: 1px solid var(--t2i-line-strong);
     border-radius: 999px !important;
-    color: var(--t2i-text-muted);
+    color: var(--t2i-text-2);
     box-shadow: none !important;
-    padding: 4px 12px !important;
+    padding: 3px 12px !important;
     font-weight: 500;
-    font-size: 12.5px;
+    font-size: 12px;
     margin-top: 0;
 }
 body.t2i-minimal .t2i-area-quicktools:hover {
     color: var(--t2i-text);
-    background-color: var(--t2i-surface-hover);
+    background-color: var(--t2i-field-hover);
 }
 
-/* ---------- Prompt bar (floating command card) ---------- */
+/* ---------- Prompt card (floating command bar) ---------- */
 
 body.t2i-minimal .alt_prompt_region {
-    background-color: var(--t2i-surface-solid) !important;
+    background-color: var(--t2i-card-solid) !important;
     background-image: none !important;
-    border: 1px solid var(--t2i-border-strong);
+    border: 1px solid var(--t2i-line-strong);
     border-radius: 18px;
-    box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.8);
-    padding: 10px 12px 10px 10px;
+    box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.85);
+    padding: 10px 12px 12px 12px;
 }
 body.t2i-minimal .alt_prompt_textbox {
     background-color: transparent !important;
     border: none;
-    border-radius: 10px;
+    border-radius: var(--t2i-radius-sm);
     box-shadow: none !important;
     color: var(--t2i-text);
-    font-size: 14.5px;
+    font-size: 14px;
     line-height: 1.5;
-    padding: 7px 10px;
+    padding: 8px 10px;
     min-width: 0;
     transition: background-color 0.2s;
 }
 body.t2i-minimal .alt_prompt_textbox:focus {
-    background-color: var(--t2i-surface-raised) !important;
+    background-color: var(--t2i-field) !important;
     outline: none;
 }
 body.t2i-minimal .alt_prompt_textbox::placeholder {
-    color: var(--t2i-text-faint) !important;
+    color: var(--t2i-text-3) !important;
     opacity: 1;
 }
 body.t2i-minimal .alt-negativeprompt-textbox-invalid {
@@ -594,40 +638,41 @@ body.t2i-minimal .alt-negativeprompt-textbox-invalid {
     box-shadow: none !important;
 }
 body.t2i-minimal .alt-text-tokencount {
-    color: var(--t2i-text-faint);
+    color: var(--t2i-text-3);
     font-size: 11px;
+    font-variant-numeric: tabular-nums;
 }
 body.t2i-minimal .alt-text-add-button {
-    background-color: var(--t2i-surface-raised) !important;
-    border: 1px solid var(--t2i-border-strong) !important;
-    color: var(--t2i-text-muted) !important;
+    background-color: var(--t2i-field) !important;
+    border: 1px solid var(--t2i-line-strong) !important;
+    color: var(--t2i-text-2) !important;
     border-radius: 50% !important;
     box-shadow: none !important;
     width: 28px;
     height: 28px;
 }
 body.t2i-minimal .alt-text-add-button:hover {
-    background-color: var(--t2i-surface-hover) !important;
+    background-color: var(--t2i-field-hover) !important;
     color: var(--t2i-text) !important;
 }
 body.t2i-minimal .alt-prompt-buttons {
     border-radius: 12px !important;
-    height: 3.6rem;
+    height: 3.4rem;
     box-shadow: none !important;
 }
 body.t2i-minimal .alt-prompt-generate-button {
     background: var(--t2i-accent) !important;
     color: var(--t2i-on-accent) !important;
     border: none !important;
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.01em;
-    padding: 0 18px;
+    padding: 0 22px;
     margin-left: 10px;
     transition: background-color 0.6s, color 0.6s, transform 0.1s;
 }
 body.t2i-minimal .alt-prompt-generate-button:hover {
-    background: color-mix(in srgb, var(--t2i-accent) 82%, white) !important;
+    background: color-mix(in srgb, var(--t2i-accent) 85%, white) !important;
     color: var(--t2i-on-accent) !important;
 }
 body.t2i-minimal .alt-prompt-generate-button:active {
@@ -636,30 +681,29 @@ body.t2i-minimal .alt-prompt-generate-button:active {
 body.t2i-minimal .alt-prompt-center-button {
     /* The theme colours this button with an ID rule that reads --emphasis-text from the element, so override it here. */
     --emphasis-text: var(--t2i-text);
-    background: var(--t2i-surface-raised) !important;
+    background: var(--t2i-field) !important;
     color: var(--t2i-text) !important;
-    border: 1px solid var(--t2i-border-strong) !important;
+    border: 1px solid var(--t2i-line-strong) !important;
     margin-left: 6px;
     padding: 0 10px;
 }
 body.t2i-minimal .alt-prompt-center-button:hover {
-    background: var(--t2i-surface-hover) !important;
-    color: var(--t2i-text) !important;
+    background: var(--t2i-field-hover) !important;
 }
 body.t2i-minimal .alt-interrupt {
-    background: rgba(244, 63, 94, 0.16) !important;
+    background: rgba(244, 63, 94, 0.14) !important;
     color: #fda4af !important;
-    border: 1px solid rgba(244, 63, 94, 0.35) !important;
+    border: 1px solid rgba(244, 63, 94, 0.3) !important;
     margin-left: 6px;
     padding: 0 12px;
 }
 body.t2i-minimal .alt-interrupt:hover {
-    background: rgba(244, 63, 94, 0.3) !important;
+    background: rgba(244, 63, 94, 0.28) !important;
     color: #ffffff !important;
 }
 body.t2i-minimal .alt-prompt-image-container {
-    border-radius: 10px;
-    border: 1px solid var(--t2i-border-strong);
+    border-radius: var(--t2i-radius-sm);
+    border: 1px solid var(--t2i-line-strong);
 }
 body.t2i-minimal .image-clear-button {
     font-size: 12px;
@@ -668,11 +712,11 @@ body.t2i-minimal .image-clear-button {
 /* ---------- Right: batch column ---------- */
 
 body.t2i-minimal .batch-gear-button {
-    background-color: var(--t2i-surface-raised);
-    color: var(--t2i-text-muted);
-    border: 1px solid var(--t2i-border);
+    background-color: var(--t2i-field);
+    color: var(--t2i-text-2);
+    border: 1px solid var(--t2i-line);
     border-radius: 8px;
-    top: 0.6rem !important;
+    top: 0.5rem !important;
     left: 0.6rem;
     height: 1.7rem;
     width: 1.7rem;
@@ -680,15 +724,15 @@ body.t2i-minimal .batch-gear-button {
     text-align: center;
 }
 body.t2i-minimal .batch-gear-button:hover {
-    background-color: var(--t2i-surface-hover);
+    background-color: var(--t2i-field-hover);
     color: var(--t2i-text);
 }
 body.t2i-minimal .current_image_batch_core {
     padding: 14px;
-    padding-top: 52px;
+    padding-top: 50px;
 }
 body.t2i-minimal .image-block {
-    border-radius: 10px;
+    border-radius: 12px;
     border: 1px solid transparent;
     transition: border-color 0.2s, background-color 0.2s;
 }
@@ -708,25 +752,28 @@ body.t2i-minimal .image-preview-progress-current {
     transition: background-color 0.6s;
 }
 
-/* ---------- Bottom: status line and browser tabs ---------- */
+/* ---------- Bottom: status strip and browser tabs ---------- */
 
 body.t2i-minimal .bottom-info-bar-container {
-    border-bottom: 1px solid var(--t2i-border);
-    padding: 8px 14px;
-    color: var(--t2i-text-muted);
-    font-size: 12.5px;
-    gap: 6px 4px;
+    display: flex;
     align-items: center;
+    gap: 8px 18px;
+    padding: 0 16px;
+    height: 40px;
+    border-bottom: 1px solid var(--t2i-line);
+    color: var(--t2i-text-2);
+    font-size: 12.5px;
 }
 body.t2i-minimal .bottom-info-bar-component {
     border-left: none;
-    padding: 2px 10px 2px 0;
-    margin-right: 10px;
+    padding: 0;
+    margin: 0;
+    white-space: nowrap;
 }
 body.t2i-minimal .bottom-info-bar-component b {
-    color: var(--t2i-text-faint);
+    color: var(--t2i-text-3);
     font-weight: 500;
-    margin-right: 2px;
+    margin-right: 4px;
 }
 body.t2i-minimal .num_jobs_span {
     color: var(--t2i-accent);
@@ -739,15 +786,16 @@ body.t2i-minimal .current_model_view {
     color: var(--t2i-text);
 }
 body.t2i-minimal .path-list-part {
-    border-bottom-color: var(--t2i-text-faint);
+    border-bottom-color: var(--t2i-text-3);
 }
 body.t2i-minimal .browser_container {
     background-color: transparent;
+    padding: 12px 14px;
 }
 body.t2i-minimal .model-block {
-    background-color: var(--t2i-surface-raised);
-    border: 1px solid var(--t2i-border);
-    border-radius: var(--t2i-radius-sm);
+    background-color: var(--t2i-field);
+    border: 1px solid var(--t2i-line);
+    border-radius: var(--t2i-radius-md);
 }
 body.t2i-minimal .model-block:hover,
 body.t2i-minimal .model-selected {
@@ -758,8 +806,8 @@ body.t2i-minimal .model-selected {
 
 body.t2i-minimal .sui-popover,
 body.t2i-minimal .sui_popover_model {
-    background-color: var(--t2i-surface-solid);
-    border: 1px solid var(--t2i-border-strong);
+    background-color: var(--t2i-card-solid);
+    border: 1px solid var(--t2i-line-strong);
     border-radius: 12px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     padding: 6px;
@@ -774,30 +822,30 @@ body.t2i-minimal .sui_popover_model_button {
     transition: background-color 0.15s;
 }
 body.t2i-minimal .sui_popover_model_button:hover {
-    background-color: var(--t2i-surface-hover);
+    background-color: var(--t2i-field-hover);
 }
 body.t2i-minimal .sui_popover_model_button_selected {
-    background-color: color-mix(in srgb, var(--t2i-accent) 18%, transparent);
+    background-color: color-mix(in srgb, var(--t2i-accent) 16%, transparent);
 }
 body.t2i-minimal .sui_popover_text_input {
-    background-color: var(--t2i-surface-raised);
-    border: 1px solid var(--t2i-border);
+    background-color: var(--t2i-field);
+    border: 1px solid var(--t2i-line);
     border-radius: 7px;
     color: var(--t2i-text);
 }
 body.t2i-minimal .modal-content {
-    background-color: var(--t2i-surface-solid) !important;
-    border: 1px solid var(--t2i-border-strong);
+    background-color: var(--t2i-card-solid) !important;
+    border: 1px solid var(--t2i-line-strong);
     border-radius: 16px;
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
 }
 body.t2i-minimal .modal-header,
 body.t2i-minimal .modal-footer {
-    border-color: var(--t2i-border);
+    border-color: var(--t2i-line);
 }
 body.t2i-minimal .image_fullview_modal_counter,
 body.t2i-minimal .image_fullview_modal_close {
-    color: var(--t2i-text-muted);
+    color: var(--t2i-text-2);
 }
 
 /* ---------- Scrollbars ---------- */
@@ -822,4 +870,3 @@ body.t2i-minimal ::-webkit-scrollbar-thumb {
 body.t2i-minimal ::-webkit-scrollbar-thumb:hover {
     background-color: rgba(255, 255, 255, 0.22);
 }
-
