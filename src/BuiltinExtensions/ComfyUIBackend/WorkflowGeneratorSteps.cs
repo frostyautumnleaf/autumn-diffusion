@@ -1480,7 +1480,8 @@ public class WorkflowGeneratorSteps
                 g.MainSamplerAddNoise = true;
             }
             double cfg = g.UserInput.Get(T2IParamTypes.CFGScale);
-            if (!noSkip && (steps == 0 || endStep <= startStep))
+            // With Image To Video as the only enabled video mode, skip the main (text-to-video) sampling and just feed the Init Image onward.
+            if (g.IsImageToVideoOnly() || (!noSkip && (steps == 0 || endStep <= startStep)))
             {
                 g.CreateNode("SwarmJustLoadTheModelPlease", new JObject()
                 {
@@ -2059,7 +2060,7 @@ public class WorkflowGeneratorSteps
                 return;
             }
             // TODO: This is a weird hack.
-            bool willHaveFollowupVideo = (g.UserInput.TryGet(T2IParamTypes.VideoModel, out _) && !g.IsImageToVideoUsingMainModel()) || g.UserInput.Get(T2IParamTypes.Prompt, "").Contains("<extend:");
+            bool willHaveFollowupVideo = (g.UserInput.TryGet(T2IParamTypes.VideoModel, out _) && (!g.IsImageToVideoUsingMainModel() || g.IsImageToVideoOnly())) || g.UserInput.Get(T2IParamTypes.Prompt, "").Contains("<extend:");
             // Heuristic check for if this is an Init Image with no further processing, ie the initial image save is redundant because we're just wanting to extend a presaved image to a video
             bool formedFromSingleImage = g.UserInput.Get(T2IParamTypes.InitImageCreativity, -1) == 0 && !g.UserInput.Get(T2IParamTypes.OutputIntermediateImages, false) && !g.UserInput.TryGet(T2IParamTypes.RefinerMethod, out _);
             string nodeId = "9";
@@ -2080,8 +2081,8 @@ public class WorkflowGeneratorSteps
         #region Image To Video
         AddStep(g =>
         {
-            // If the video model is the main model itself, the main pass has already generated the video (see IsImageToVideoUsingMainModel).
-            if (g.UserInput.TryGet(T2IParamTypes.VideoModel, out T2IModel vidModel) && !g.IsImageToVideoUsingMainModel())
+            // If the video model is the main model itself, the main pass has already generated the video (see IsImageToVideoUsingMainModel), unless that pass was skipped for Image To Video only.
+            if (g.UserInput.TryGet(T2IParamTypes.VideoModel, out T2IModel vidModel) && (!g.IsImageToVideoUsingMainModel() || g.IsImageToVideoOnly()))
             {
                 int? frames = g.UserInput.TryGet(T2IParamTypes.VideoFrames, out int framesRaw) ? framesRaw : null;
                 int? videoFps = g.UserInput.TryGet(T2IParamTypes.VideoFPS, out int fpsRaw) ? fpsRaw : null;

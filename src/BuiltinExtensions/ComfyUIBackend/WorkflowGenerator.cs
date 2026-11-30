@@ -742,6 +742,13 @@ public partial class WorkflowGenerator
         return IsVideoModel() && UserInput.TryGet(T2IParamTypes.VideoModel, out T2IModel videoModel) && UserInput.TryGet(T2IParamTypes.Model, out T2IModel mainModel) && videoModel.Name == mainModel.Name;
     }
 
+    /// <summary>Returns true if only the Image To Video step should generate video: the video model is the main model, 'Text2Video Frames' is not enabled (so text-to-video is not wanted), and an Init Image is available to start from.
+    /// In that case the main text-to-video pass is skipped and the Init Image goes straight into the Image To Video step.</summary>
+    public bool IsImageToVideoOnly()
+    {
+        return IsImageToVideoUsingMainModel() && !UserInput.TryGet(T2IParamTypes.Text2VideoFrames, out int _) && UserInput.TryGet(T2IParamTypes.InitImage, out Image _);
+    }
+
     /// <summary>Gets the frame count for a main-pass video model: 'Text2Video Frames' if set, otherwise the Image To Video group's 'Video Frames' when that group is using the main model itself, otherwise the given default.</summary>
     public int MainVideoFrames(int defaultFrames)
     {
