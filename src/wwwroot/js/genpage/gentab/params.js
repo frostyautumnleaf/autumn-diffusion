@@ -1123,6 +1123,11 @@ function getGenInput(input_overrides = {}, input_preoverrides = {}) {
     if (input['aspectratio'] == 'Custom') {
         delete input['sidelength'];
     }
+    let videoModelParam = gen_param_types.find(p => p.id == 'videomodel');
+    if (videoModelParam && isParamEnabled(videoModelParam) && !input['videomodel'] && input['model']) {
+        // With Image To Video enabled and no explicit Video Model, use the model chosen in the main model dropdown.
+        input['videomodel'] = input['model'];
+    }
     if (!input['vae'] || input['vae'] == 'Automatic') {
         input['automaticvae'] = true;
         delete input['vae'];
