@@ -1049,9 +1049,123 @@ body.t2i-minimal .modal-header,
 body.t2i-minimal .modal-footer {
     border-color: var(--t2i-line);
 }
-body.t2i-minimal .image_fullview_modal_counter,
+/* ---------- Full-view popup ---------- */
+
+body.t2i-minimal .imageview_popup_modal_background {
+    font-family: var(--t2i-font);
+    background-color: rgba(6, 6, 9, 0.93);
+}
+/* Counter and close sit together as a pair of pills in the top-right corner. */
 body.t2i-minimal .image_fullview_modal_close {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    top: 16px;
+    right: 20px;
+    width: auto;
+    height: auto;
+    z-index: 5;
+}
+body.t2i-minimal .image_fullview_modal_close br {
+    display: none;
+}
+body.t2i-minimal .image_fullview_modal_counter,
+body.t2i-minimal .image_fullview_modal_close .text_button {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 14px;
+    background-color: rgba(10, 10, 14, 0.8);
+    border: 1px solid var(--t2i-line-strong);
+    border-radius: 999px;
     color: var(--t2i-text-2);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+body.t2i-minimal .image_fullview_modal_close .text_button {
+    font-size: 0;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+body.t2i-minimal .image_fullview_modal_close .text_button::after {
+    content: 'Close \2715';
+    font-size: 12px;
+}
+body.t2i-minimal .image_fullview_modal_close .text_button:hover {
+    background-color: rgba(244, 63, 94, 0.25);
+    color: #ffffff;
+}
+body.t2i-minimal .imageview_popup_modal_undertext {
+    background-color: var(--t2i-card-solid);
+    border-top: 1px solid var(--t2i-line);
+    color: var(--t2i-text-2);
+    font-size: 12px;
+    line-height: 1.8;
+    padding: 0 20px 8px;
+    box-sizing: border-box;
+}
+body.t2i-minimal .image_fullview_extra_buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 0 6px;
+}
+body.t2i-minimal .image_fullview_extra_buttons > div {
+    display: inline-flex;
+}
+body.t2i-minimal .image_fullview_extra_buttons .basic-button {
+    padding: 5px 14px;
+    font-size: 12.5px;
+}
+body.t2i-minimal .image_fullview_metadata {
+    font-variant-numeric: tabular-nums;
+}
+body.t2i-minimal .imageview_popup_modal_undertext .param_view_block {
+    font-family: var(--font-monospace);
+    font-size: 11.5px;
+}
+
+/* Video and audio controls: one floating bar with a flat scrim, a slim accent progress track. */
+body.t2i-minimal .video-controls {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    gap: 12px;
+    padding: 4px 14px;
+    background: rgba(10, 10, 14, 0.78);
+    border: 1px solid var(--t2i-line);
+    border-radius: 14px;
+    font-family: var(--t2i-font);
+}
+body.t2i-minimal .video-controls button {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 16px;
+    color: var(--t2i-text);
+}
+body.t2i-minimal .video-controls button:hover {
+    background-color: var(--t2i-field-hover);
+    transform: none;
+}
+body.t2i-minimal .video-time {
+    color: var(--t2i-text-2);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+body.t2i-minimal .video-progress {
+    height: 34px;
+}
+body.t2i-minimal .video-progress-inner {
+    top: 15px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+}
+body.t2i-minimal .video-progress-inner > div {
+    background: var(--t2i-accent);
+    border-radius: 999px;
 }
 
 /* ---------- Other tabs: Simple, Utilities, User, Server ---------- */
