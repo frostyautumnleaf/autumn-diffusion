@@ -598,6 +598,12 @@ body.t2i-minimal .welcome_message {
     color: var(--t2i-text-2);
     font-size: 14px;
     line-height: 1.6;
+    /* Centre explicitly on both axes rather than relying on auto margins. */
+    margin: 0;
+    left: 50%;
+    width: max-content;
+    max-width: 90%;
+    transform: translate(-50%, -50%);
 }
 body.t2i-minimal .current-image-data .param_view_block,
 body.t2i-minimal .param_view_block {
