@@ -648,7 +648,7 @@ body.t2i-minimal .t2i-area-quicktools {
     height: 28px;
     display: inline-flex;
     align-items: center;
-    transform: translateY(-38px);
+    transform: translateY(-22px);
 }
 body.t2i-minimal .small-window .t2i-area-quicktools {
     transform: none;
