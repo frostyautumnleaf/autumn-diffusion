@@ -315,7 +315,7 @@ body.t2i-minimal .t2i-bottom-bar .tab-content {
     background-color: transparent !important;
 }
 body.t2i-minimal .splitter-bar {
-    background-color: transparent !important;
+    background-color: var(--t2i-bg) !important;
     box-shadow: none !important;
 }
 body.t2i-minimal .splitter-bar:hover {
@@ -702,6 +702,23 @@ body.t2i-minimal .alt-prompt-center-button {
     border: 1px solid var(--t2i-line-strong) !important;
     margin-left: 6px;
     padding: 0 10px;
+}
+/* Draw the chevron in CSS so it does not depend on a font having the glyph. */
+body.t2i-minimal .alt-prompt-center-button {
+    font-size: 0;
+    position: relative;
+    width: 2.6rem;
+}
+body.t2i-minimal .alt-prompt-center-button::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--t2i-text-2);
+    border-bottom: 2px solid var(--t2i-text-2);
+    transform: translate(-50%, -70%) rotate(45deg);
 }
 body.t2i-minimal .alt-prompt-center-button:hover {
     background: var(--t2i-field-hover) !important;
