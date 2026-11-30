@@ -591,6 +591,21 @@ body.t2i-minimal .current_image {
     border: none;
     background: transparent;
 }
+/* Side-by-side layout: centre the image and its metadata vertically in the stage.
+   Auto margins (not align-items) are used so tall content still scrolls from the top instead of being cut off. */
+body.t2i-minimal .current_image.current_image_sideblock {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+}
+body.t2i-minimal .current_image.current_image_sideblock > .current-image-img,
+body.t2i-minimal .current_image.current_image_sideblock > .video-container,
+body.t2i-minimal .current_image.current_image_sideblock > .audio-container,
+body.t2i-minimal .current_image.current_image_sideblock > .current-image-extras-wrapper {
+    margin-top: auto;
+    margin-bottom: auto;
+    flex-shrink: 0;
+}
 body.t2i-minimal .current-image-img {
     border-radius: var(--t2i-radius);
 }
