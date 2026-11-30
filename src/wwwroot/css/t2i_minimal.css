@@ -476,6 +476,16 @@ body.t2i-minimal .auto-input-prompt-tokencount {
     color: var(--t2i-text-3);
 }
 
+/* Seed row: space the dice and reuse buttons away from the number box and from each other. */
+body.t2i-minimal .seed-button {
+    margin-left: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+body.t2i-minimal .seed-random-button {
+    margin-left: 10px;
+}
+
 /* Sliders: thin track, white thumb with an accent ring */
 body.t2i-minimal .auto-slider-range-wrapper {
     background: linear-gradient(to right, var(--t2i-accent) 0%, var(--t2i-accent) var(--range-value), rgba(255, 255, 255, 0.08) var(--range-value), rgba(255, 255, 255, 0.08) 100%);
