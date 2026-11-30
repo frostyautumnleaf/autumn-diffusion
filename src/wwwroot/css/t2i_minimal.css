@@ -257,6 +257,12 @@ body.t2i-minimal .swarm-gen-tab-subnav {
     border-bottom: 1px solid var(--t2i-line);
     background: transparent;
 }
+/* The links sit inside list items, so make the items flex containers; otherwise the links are only as tall as their text
+   and the active underline hugs the label instead of sitting on the bottom edge of the row. */
+body.t2i-minimal .swarm-gen-tab-subnav .nav-item {
+    display: flex;
+    align-items: stretch;
+}
 body.t2i-minimal .swarm-gen-tab-subnav .nav-link {
     display: flex;
     align-items: center;
