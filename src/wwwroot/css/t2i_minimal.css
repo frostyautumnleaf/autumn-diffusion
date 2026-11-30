@@ -586,14 +586,13 @@ body.t2i-minimal .interrupt-button-none {
 
 /* ---------- Centre: image stage ---------- */
 
+/* Padding is left as upstream: alignImageDataFormat() in currentimagehandler.js sizes the side metadata block from clientWidth. */
 body.t2i-minimal .current_image {
     border: none;
-    padding: 16px 20px 0 20px;
     background: transparent;
 }
 body.t2i-minimal .current-image-img {
     border-radius: var(--t2i-radius);
-    border: 1px solid var(--t2i-line-strong);
 }
 body.t2i-minimal .welcome_message {
     color: var(--t2i-text-2);
