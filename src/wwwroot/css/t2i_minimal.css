@@ -1149,6 +1149,37 @@ body.t2i-minimal .video-controls button:hover {
     background-color: var(--t2i-field-hover);
     transform: none;
 }
+/* Play and volume glyphs are drawn as masked SVG icons so they match the theme instead of using emoji. */
+body.t2i-minimal .video-controls button[data-action="play"],
+body.t2i-minimal .video-controls button[data-action="volume"] {
+    position: relative;
+    font-size: 0;
+}
+body.t2i-minimal .video-controls button[data-action="play"]::before,
+body.t2i-minimal .video-controls button[data-action="volume"]::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+    -webkit-mask: var(--t2i-icon) center / contain no-repeat;
+    mask: var(--t2i-icon) center / contain no-repeat;
+}
+body.t2i-minimal .video-controls button[data-action="play"] {
+    --t2i-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5v14l11-7z' stroke-width='1'/%3E%3C/svg%3E");
+}
+body.t2i-minimal .video-controls button[data-action="play"][data-state="playing"] {
+    --t2i-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 5h3.5v14H7zM13.5 5H17v14h-3.5z' stroke-width='1'/%3E%3C/svg%3E");
+}
+body.t2i-minimal .video-controls button[data-action="volume"] {
+    --t2i-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9z' stroke-width='1'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12' fill='none'/%3E%3C/svg%3E");
+}
+body.t2i-minimal .video-controls button[data-action="volume"][data-level="muted"] {
+    --t2i-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9z' stroke-width='1'/%3E%3Cpath d='M16 9.5l5 5M21 9.5l-5 5' fill='none'/%3E%3C/svg%3E");
+    color: var(--t2i-text-3);
+}
+body.t2i-minimal .video-controls button[data-action="volume"][data-level="low"] {
+    --t2i-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9z' stroke-width='1'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6' fill='none'/%3E%3C/svg%3E");
+}
 body.t2i-minimal .video-time {
     color: var(--t2i-text-2);
     font-size: 12px;

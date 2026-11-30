@@ -94,18 +94,23 @@ class MediaControlsBase {
         updateRangeStyle(this.volumeSlider);
         if (volume == 0) {
             this.volumeBtn.textContent = '🔇';
+            this.volumeBtn.dataset.level = 'muted';
         }
         else if (volume < 0.5) {
             this.volumeBtn.textContent = '🔉';
+            this.volumeBtn.dataset.level = 'low';
         }
         else {
             this.volumeBtn.textContent = '🔊';
+            this.volumeBtn.dataset.level = 'high';
         }
         if (this.media.paused) {
             this.playBtn.textContent = '▶';
+            this.playBtn.dataset.state = 'paused';
         }
         else {
             this.playBtn.textContent = '⏸';
+            this.playBtn.dataset.state = 'playing';
         }
     }
 
