@@ -286,11 +286,12 @@ body.t2i-installer .form-group:not(.theme_preview) .form-check-input {
     top: 16px;
     margin: 0;
 }
-body.t2i-installer .form-check.form-switch {
-    padding-left: 68px;
+body.t2i-installer .form-group:not(.theme_preview) .form-check.form-switch {
+    padding-left: 72px;
 }
-body.t2i-installer .form-check.form-switch .form-check-input {
-    width: 2.2em;
+body.t2i-installer .form-group:not(.theme_preview) .form-check.form-switch .form-check-input {
+    width: 2.4em;
+    height: 1.3em;
     margin: 0;
 }
 body.t2i-installer .form-check-input {
