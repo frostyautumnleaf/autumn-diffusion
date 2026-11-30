@@ -215,7 +215,8 @@ body.t2i-minimal > .nav-tabs {
     z-index: 2;
 }
 body.t2i-minimal > .nav-tabs::before {
-    content: 'Autumn Diffusion';
+    content: 'SwarmUI \00B7  Autumn Edition';
+    white-space: nowrap;
     font-weight: 650;
     font-size: 13.5px;
     letter-spacing: -0.01em;
