@@ -910,6 +910,45 @@ body.t2i-minimal .image-block.image-block-current {
 body.t2i-minimal .image-block-starred {
     box-shadow: 0 0 0 1px var(--star);
 }
+/* Generating tiles: instead of a spinner, a diagonal sheen sweeps from the top-left to the bottom-right corner. */
+body.t2i-minimal .image-block:has(.loading-spinner-parent) {
+    position: relative;
+}
+body.t2i-minimal .image-block .loading-spinner-parent {
+    position: absolute;
+    inset: 0;
+    top: 0;
+    left: 0;
+    width: auto;
+    height: auto;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    background-color: color-mix(in srgb, var(--t2i-accent) 7%, transparent);
+}
+body.t2i-minimal .image-block .loading-spinner {
+    display: none;
+}
+body.t2i-minimal .image-block .loading-spinner-parent::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background: linear-gradient(135deg, transparent 40%, color-mix(in srgb, var(--t2i-accent) 35%, white) 50%, transparent 60%);
+    opacity: 0.38;
+    transform: translate(-60%, -60%);
+    animation: t2i-sheen 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes t2i-sheen {
+    from { transform: translate(-60%, -60%); }
+    to { transform: translate(60%, 60%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.t2i-minimal .image-block .loading-spinner-parent::before {
+        animation: none;
+        transform: none;
+        opacity: 0.12;
+    }
+}
 body.t2i-minimal .image-preview-progress-wrapper {
     border-radius: 999px;
 }
