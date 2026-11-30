@@ -865,7 +865,7 @@ function alignImageDataFormat() {
     let curImgContainer = currentImageHelper.getCurrentImageContainer();
     let format = getUserSetting('ImageMetadataFormat', 'auto');
     let extrasWrapper = curImg.querySelector('.current-image-extras-wrapper');
-    let scale = img.dataset.previewGrow == 'true' ? 8 : 1;
+    let scale = img.dataset.previewGrow == 'true' ? parseFloat(img.dataset.previewScale || '8') : 1;
     let imgWidth = (img.naturalWidth ?? img.videoWidth) * scale;
     let imgHeight = (img.naturalHeight ?? img.videoHeight) * scale;
     let ratio = imgWidth / imgHeight;
@@ -1059,8 +1059,11 @@ function setCurrentImage(src, metadata = '', batchId = '', previewGrow = false, 
     img.onload = () => {
         let [width, height] = naturalDim();
         if (previewGrow || getUserSetting('centerimagealwaysgrow')) {
-            img.width = width * 8;
-            img.height = height * 8;
+            // Previews are tiny (often 16-64px), so grow them to fill most of the stage height rather than a fixed 8x.
+            let growScale = Math.max(8, (curImg.clientHeight * 0.85) / Math.max(1, height));
+            img.width = Math.round(width * growScale);
+            img.height = Math.round(height * growScale);
+            img.dataset.previewScale = `${growScale}`;
             img.dataset.previewGrow = 'true';
         }
         alignImageDataFormat();
