@@ -1,10 +1,4 @@
-﻿<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-    <title id="page_title">@ViewData["Title"] - SwarmUI - @Program.ServerSettings.UserAuthorization.InstanceTitle</title>
-    @{
+﻿@{
         string themeId = "modern_dark";
         var themeOverride = ViewData["theme_override"]?.ToString();
         if (!string.IsNullOrEmpty(themeOverride) && Program.Web.RegisteredThemes.ContainsKey(themeOverride))
@@ -16,6 +10,14 @@
             themeId = themeCookie;
         }
         WebServer.ThemeData theme = Program.Web.RegisteredThemes[themeId];
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+    <title id="page_title">@ViewData["Title"] - SwarmUI - @Program.ServerSettings.UserAuthorization.InstanceTitle</title>
+    @{
         string bsUrl = theme.IsDark ? "css/bootstrap.min.css" : "css/bootstrap_light.min.css";
         <link rel="stylesheet" id="bs_theme_header" href="@bsUrl" />
         <link rel="stylesheet" href="css/select2.min.css" />
