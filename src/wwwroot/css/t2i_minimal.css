@@ -1076,6 +1076,17 @@ body.t2i-minimal .current_model_view {
 body.t2i-minimal .path-list-part {
     border-bottom-color: var(--t2i-text-3);
 }
+/* The folder tree and the file area inside the browsers sit directly on the bottom panel instead of on their own dark fills. */
+body.t2i-minimal .browser-folder-tree-container,
+body.t2i-minimal .browser-fullcontent-container {
+    background-color: transparent;
+    background-image: none;
+}
+/* Give the bottom tab row the same breathing room above and below as the model strip has. */
+body.t2i-minimal .t2i-bottom-bar .swarm-gen-tab-subnav {
+    height: 46px;
+    margin-bottom: 6px;
+}
 body.t2i-minimal .browser_container {
     background-color: transparent;
     padding: 12px 14px;
