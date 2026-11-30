@@ -842,14 +842,14 @@ body.t2i-minimal .alt-prompt-image-container {
     flex-direction: column;
     flex: 0 0 auto;
     box-sizing: border-box;
-    /* Every attachment tile is exactly the same size: a 26px title bar plus a square media area. */
-    width: 132px;
-    height: 158px;
+    /* Every attachment tile is exactly the same size (half of the original 132x158): a slim button bar plus the media area. */
+    width: 66px;
+    height: 79px;
     margin: 0;
-    padding-top: 26px;
+    padding-top: 15px;
     background-color: var(--t2i-field);
     border: 1px solid var(--t2i-line-strong);
-    border-radius: 12px;
+    border-radius: 9px;
     overflow: hidden;
     transition: border-color 0.2s;
 }
@@ -864,16 +864,16 @@ body.t2i-minimal .alt-prompt-image-container-header {
     z-index: 2;
     width: auto;
     min-width: 0;
-    height: 26px;
-    gap: 4px;
+    height: 15px;
+    gap: 2px;
+    justify-content: flex-end;
     border-bottom: 1px solid var(--t2i-line);
-    padding: 0 4px 0 9px;
+    padding: 0 2px;
     background-color: rgba(8, 8, 11, 0.72);
 }
+/* The label no longer fits at this size; the media's tooltip still shows the name, size and type. */
 body.t2i-minimal .alt-prompt-image-container-header-text {
-    color: var(--t2i-text-2);
-    font-size: 10.5px;
-    font-variant-numeric: tabular-nums;
+    display: none;
 }
 body.t2i-minimal .alt-prompt-image {
     display: block;
@@ -892,25 +892,25 @@ body.t2i-minimal .alt-prompt-image {
 body.t2i-minimal audio.alt-prompt-image {
     flex: 0 0 auto;
     align-self: center;
-    width: calc(100% - 12px);
-    height: 40px;
-    margin: auto 6px;
+    width: calc(100% - 6px);
+    height: 32px;
+    margin: auto 3px;
     cursor: default;
 }
 body.t2i-minimal .alt-prompt-image-container-menu-button,
 body.t2i-minimal .alt-prompt-image-container-remove-button {
     position: static;
     flex-shrink: 0;
-    width: 20px;
-    height: 20px;
+    width: 14px;
+    height: 14px;
     padding: 0;
     border: none;
-    border-radius: 6px;
+    border-radius: 4px;
     background-color: transparent;
     color: var(--t2i-text-2);
-    font-size: 13px;
+    font-size: 10px;
     font-weight: 400;
-    line-height: 20px;
+    line-height: 14px;
     opacity: 1;
     text-align: center;
     transition: background-color 0.15s, color 0.15s;
