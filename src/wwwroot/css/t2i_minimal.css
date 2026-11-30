@@ -968,6 +968,47 @@ body.t2i-minimal .image-block .loading-spinner-parent::before {
         opacity: 0.12;
     }
 }
+/* Cancelled or failed tiles: the preview is dimmed and desaturated, with a small red badge instead of a giant cross. */
+body.t2i-minimal .image-block:has(.image-block-failed) {
+    position: relative;
+}
+body.t2i-minimal .image-block:has(.image-block-failed) img,
+body.t2i-minimal .image-block:has(.image-block-failed) video {
+    filter: grayscale(0.85) brightness(0.8);
+}
+body.t2i-minimal .image-block .image-block-failed {
+    position: absolute;
+    inset: 0;
+    top: 0;
+    left: 0;
+    width: auto;
+    height: auto;
+    border-radius: inherit;
+    background-color: rgba(8, 8, 11, 0.55);
+    pointer-events: none;
+}
+body.t2i-minimal .image-block .image-block-failed::before,
+body.t2i-minimal .image-block .image-block-failed::after {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+body.t2i-minimal .image-block .image-block-failed::before {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: rgba(244, 63, 94, 0.2);
+    border: 1px solid rgba(244, 63, 94, 0.55);
+}
+body.t2i-minimal .image-block .image-block-failed::after {
+    content: '\2715';
+    width: auto;
+    height: auto;
+    background: none;
+    color: #fda4af;
+    font-size: 15px;
+    line-height: 1;
+}
 body.t2i-minimal .image-preview-progress-wrapper {
     border-radius: 999px;
 }
