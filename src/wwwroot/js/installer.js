@@ -130,6 +130,7 @@ class InstallerClass {
         this.nextButton.innerText = this.cur_part == 0 ? "Agree" : "Next";
         this.nextButton.disabled = this.cur_part == this.parts.length - 1 || !isComplete;
         this.bottomInfo.innerText = `Step ${this.cur_part + 1} of ${this.parts.length}`;
+        getRequiredElementById('installer_steps_fill').style.width = `${(this.cur_part + 1) / this.parts.length * 100}%`;
         if (!isComplete) {
             this.bottomInfo.innerText += ' (Must choose an option)';
         }
@@ -171,6 +172,7 @@ class InstallerClass {
         output.innerText = 'Sending...\n';
         let data = this.getSubmittable();
         getRequiredElementById('installer_button_confirm').disabled = true;
+        document.body.dataset.t2iState = 'generating';
         let timeLastRestart = 0;
         makeWSRequest('InstallConfirmWS', data, (response) => {
             if (response.info) {
@@ -196,10 +198,12 @@ class InstallerClass {
                 stepBar.style.width = `${stepPercent}%`;
             }
             else if (response.success) {
+                document.body.dataset.t2iState = 'success';
                 window.location.href = 'Text2Image';
             }
         }, 0, (e) => {
             getRequiredElementById('installer_button_confirm').disabled = false;
+            document.body.dataset.t2iState = 'error';
             showError(e);
         });
     }

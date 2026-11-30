@@ -115,3 +115,312 @@ label {
 .installer-click-radio > input {
     display: none;
 }
+
+/* ---------- Redesign: same flat dark style and activity orbs as the Generate page ----------
+   Tokens, orbs and shared controls come from t2i_minimal.css; the page sets body.t2i-minimal.t2i-installer. */
+
+body.t2i-installer {
+    min-height: 100vh;
+    font-size: 14px;
+}
+
+/* Header: title on the left, language picker on the right. */
+body.t2i-installer .headline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(92vw, 46rem);
+    margin: 44px auto 0;
+    text-align: left;
+}
+body.t2i-installer .headline h1 {
+    flex: 1;
+    margin: 0;
+    padding-left: 18px;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--t2i-text);
+    background: radial-gradient(circle at 5px 50%, var(--t2i-accent) 4px, transparent 5px) no-repeat;
+    transition: background 0.6s;
+}
+body.t2i-installer .headline .auto-input-name {
+    color: var(--t2i-text-3);
+    font-size: 12px;
+}
+body.t2i-installer .headline .nav {
+    display: inline-flex !important;
+}
+body.t2i-installer .headline .nav-link {
+    padding: 5px 14px;
+    border: 1px solid var(--t2i-line-strong);
+    border-radius: 999px;
+    color: var(--t2i-text-2) !important;
+    font-size: 12.5px;
+    transition: background-color 0.15s;
+}
+body.t2i-installer .headline .nav-link:hover {
+    background-color: var(--t2i-field-hover);
+}
+body.t2i-installer .dropdown-menu {
+    background-color: var(--t2i-card-solid);
+    border: 1px solid var(--t2i-line-strong);
+    border-radius: 12px;
+    padding: 6px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+body.t2i-installer .dropdown-item {
+    border-radius: 7px;
+    color: var(--t2i-text-2);
+    font-size: 12.5px;
+}
+body.t2i-installer .dropdown-item:hover {
+    background-color: var(--t2i-field-hover);
+    color: var(--t2i-text);
+}
+body.t2i-installer .dropdown-divider {
+    border-color: var(--t2i-line);
+}
+
+/* Main card with a thin step progress line along its top edge. */
+body.t2i-installer .section_wrapper {
+    position: relative;
+    width: min(92vw, 46rem);
+    margin: 16px auto 60px;
+    padding: 30px 32px 24px;
+    background-color: var(--t2i-card);
+    border: 1px solid var(--t2i-line);
+    border-radius: 18px;
+    overflow: hidden;
+}
+body.t2i-installer .installer-steps {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: var(--t2i-line);
+}
+body.t2i-installer .installer-steps-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    background-color: var(--t2i-accent);
+    transition: width 0.35s ease, background-color 0.6s;
+}
+body.t2i-installer hr {
+    border: none;
+    border-top: 1px solid var(--t2i-line);
+    opacity: 1;
+    margin: 22px 0;
+}
+
+/* Text. */
+body.t2i-installer .install_q_head {
+    margin-bottom: 8px;
+    padding-bottom: 0;
+    border-bottom: none;
+    color: var(--t2i-text);
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+}
+body.t2i-installer .install_hint {
+    color: var(--t2i-text-2);
+    font-size: 13px;
+    font-style: normal;
+    line-height: 1.55;
+    opacity: 1;
+}
+body.t2i-installer .section_wrapper > div,
+body.t2i-installer .section_wrapper .modal-body {
+    color: var(--t2i-text-2);
+    line-height: 1.6;
+}
+body.t2i-installer .section_wrapper a {
+    color: var(--t2i-accent);
+    text-decoration: none;
+    transition: color 0.6s;
+}
+body.t2i-installer .section_wrapper a:hover {
+    text-decoration: underline;
+}
+body.t2i-installer h3 {
+    margin: 4px 0 2px;
+    color: var(--t2i-text-3);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+body.t2i-installer h4 {
+    color: var(--t2i-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+body.t2i-installer .final_confirm_info {
+    color: var(--t2i-text);
+    font-weight: 600;
+}
+
+/* Choices: every radio or switch row becomes a selectable option card. */
+body.t2i-installer .form-group:not(.theme_preview) .form-check {
+    position: relative;
+    margin: 0 0 8px;
+    padding: 14px 16px 14px 46px;
+    background-color: var(--t2i-field);
+    border: 1px solid var(--t2i-line);
+    border-radius: 12px;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+body.t2i-installer .form-group:not(.theme_preview) .form-check:hover {
+    background-color: var(--t2i-field-hover);
+}
+body.t2i-installer .form-group:not(.theme_preview) .form-check:has(.form-check-input:checked) {
+    background-color: color-mix(in srgb, var(--t2i-accent) 9%, transparent);
+    border-color: color-mix(in srgb, var(--t2i-accent) 60%, transparent);
+}
+body.t2i-installer .form-group:not(.theme_preview) .form-check-input {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    margin: 0;
+}
+body.t2i-installer .form-check.form-switch {
+    padding-left: 68px;
+}
+body.t2i-installer .form-check.form-switch .form-check-input {
+    width: 2.2em;
+    margin: 0;
+}
+body.t2i-installer .form-check-input {
+    background-color: var(--t2i-field-active);
+    border-color: var(--t2i-line-strong);
+}
+body.t2i-installer .form-check-input:checked {
+    background-color: var(--t2i-accent);
+    border-color: var(--t2i-accent);
+}
+body.t2i-installer .form-check-label {
+    margin: 0;
+    color: var(--t2i-text);
+    font-size: 14px;
+    font-weight: 600;
+    vertical-align: baseline;
+}
+body.t2i-installer .form-check .install_hint {
+    margin-top: 3px;
+}
+body.t2i-installer .form-check:has(.form-check-input:disabled) {
+    opacity: 0.5;
+}
+body.t2i-installer .installer-click-radio {
+    padding: 16px 18px !important;
+    border-radius: 12px;
+    background-color: var(--t2i-field);
+    border: 1px solid var(--t2i-line);
+}
+body.t2i-installer .installer-click-radio:hover {
+    background-color: var(--t2i-field-hover);
+    border-color: var(--t2i-ring);
+}
+
+/* Theme previews. */
+body.t2i-installer .theme_preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+body.t2i-installer .theme_preview .form-check {
+    width: calc(50% - 5px);
+    height: 20rem;
+    margin: 0;
+    background-color: var(--t2i-field);
+    border: 1px solid var(--t2i-line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+body.t2i-installer .theme_preview .form-check:has(.form-check-input:checked) {
+    border-color: var(--t2i-accent);
+}
+body.t2i-installer .theme_preview label {
+    margin: 6px 0 0 8px;
+    font-size: 13px;
+}
+
+/* Warnings. */
+body.t2i-installer .alert {
+    margin: 18px 0 0;
+    padding: 14px 16px;
+    background-color: rgba(245, 165, 36, 0.09);
+    border: 1px solid rgba(245, 165, 36, 0.35);
+    border-radius: 12px;
+    color: var(--t2i-text-2);
+}
+body.t2i-installer .alert-heading {
+    margin-bottom: 4px;
+    color: #f5c06a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Install log and progress. */
+body.t2i-installer .install_output {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background-color: var(--t2i-field);
+    border: 1px solid var(--t2i-line);
+    border-radius: 12px;
+    color: var(--t2i-text-2);
+    font-family: var(--font-monospace);
+    font-size: 12px;
+}
+body.t2i-installer .install_output:empty {
+    display: none;
+}
+body.t2i-installer .install_progress_bar,
+body.t2i-installer .install_progress_step_bar {
+    top: 0;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background-color: var(--t2i-accent);
+    transition: width 0.3s ease, background-color 0.6s;
+}
+body.t2i-installer .install_progress_step_bar {
+    background-color: var(--t2i-text-3);
+}
+
+/* Footer. */
+body.t2i-installer .section_buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+body.t2i-installer .installer-bottom-info {
+    margin-right: auto;
+    color: var(--t2i-text-3);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+body.t2i-installer .section_buttons .basic-button,
+body.t2i-installer .installer-button-confirm {
+    padding: 8px 20px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border-radius: 10px;
+}
+body.t2i-installer .installer-button-back {
+    background-color: transparent !important;
+    color: var(--t2i-text-2) !important;
+    border: 1px solid var(--t2i-line-strong) !important;
+}
+body.t2i-installer .installer-button-back:hover:not(:disabled) {
+    background-color: var(--t2i-field-hover) !important;
+    color: var(--t2i-text) !important;
+}
+body.t2i-installer .basic-button:disabled {
+    opacity: 0.4;
+}

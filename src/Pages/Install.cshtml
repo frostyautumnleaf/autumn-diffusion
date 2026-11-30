@@ -1,8 +1,10 @@
 @page
 @{
     ViewData["Title"] = "SwarmUI Installer";
+    ViewData["body_class"] = "t2i-minimal t2i-installer";
 }
 @section Header {
+    <link rel="stylesheet" href="css/t2i_minimal.css?vary=@Utilities.VaryID" />
     <link rel="stylesheet" href="css/installer.css?vary=@Utilities.VaryID" />
 }
 
@@ -15,6 +17,12 @@
         return;
     }
 }
+
+<div class="t2i-orbs" aria-hidden="true">
+    <span class="t2i-orb t2i-orb-1"></span>
+    <span class="t2i-orb t2i-orb-2"></span>
+    <span class="t2i-orb t2i-orb-3"></span>
+</div>
 
 <div class="headline">
     <h1>SwarmUI Installer</h1>
@@ -39,9 +47,9 @@
     </ul>
     <input type="hidden" id="installer_language" value="en" />
 </div>
-<hr>
 
 <div id="section_wrapper" class="section_wrapper">
+    <div class="installer-steps"><span class="installer-steps-fill" id="installer_steps_fill"></span></div>
     <div id="installer_section_license">
         <div class="install_q_head">Legal Notice</div>
         AI Image Generation models are subject to licensing defined by the model creator.
@@ -280,7 +288,7 @@
         <br>&bullet; Model: <span class="final_confirm_info" id="model_val_info"></span>
         <br>Are you sure this is all correct?
         <div class="install_hint">This is your last chance to go back and change before installing. If you want to change your choices later, there's a settings menu available within SwarmUI, and models can be downloaded any time you wish and put in the models folder.</div>
-        <br><button id="installer_button_confirm" class="btn btn-primary basic-button" autocomplete="off">Yes, I'm sure (Install Now)</button>
+        <br><button id="installer_button_confirm" class="btn btn-primary basic-button installer-button-confirm" autocomplete="off">Yes, I'm sure (Install Now)</button>
         <div class="install_output" id="install_output"></div>
         <div class="install_output" id="install_progress_spot"></div>
         <div class="install_progress_bar" id="install_progress_bar"></div>
@@ -288,8 +296,8 @@
     </div>
     <hr>
     <div class="section_buttons">
-        <span id="bottom_info"></span>
-        <button id="installer_button_back" class="btn btn-primary basic-button" disabled autocomplete="off">Back</button>
+        <span id="bottom_info" class="installer-bottom-info"></span>
+        <button id="installer_button_back" class="btn btn-primary basic-button installer-button-back" disabled autocomplete="off">Back</button>
         <button id="installer_button_next" class="btn btn-primary basic-button" autocomplete="off">Agree</button>
     </div>
 </div>
