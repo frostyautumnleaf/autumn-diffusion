@@ -162,6 +162,9 @@ function applyThemeSetting(theme_info) {
         let themeSelectorElement = getRequiredElementById('usersettings_theme');
         function setTheme() {
             let theme_id = themeSelectorElement.value;
+            if (!(theme_id in theme_info)) {
+                theme_id = 'modern_dark';
+            }
             let theme = theme_info[theme_id];
             setCookie('sui_theme_id', theme_id, 365);
             applyThemeBodyClass(theme_id);
@@ -176,7 +179,11 @@ function applyThemeSetting(theme_info) {
             let newTheme = theme.css_paths.map(path => `<link class="theme_sheet_header" rel="stylesheet" href="${path}?${siteHeader.href.split('?')[1]}" />`).join('\n');
             document.head.insertAdjacentHTML('beforeend', newTheme);
         }
-        themeSelectorElement.addEventListener('change', setTheme);
+        themeSelectorElement.addEventListener('change', () => {
+            setTheme();
+            // Save right away. Otherwise the cookie keeps the new theme until the next page load, where the old saved setting overrides it and the page reverts.
+            save_user_settings();
+        });
         setTheme();
     }, 1);
 }
