@@ -15,20 +15,20 @@
 }
 
 body.t2i-minimal {
-    --t2i-bg: #09090c;
-    --t2i-card: rgba(17, 18, 24, 0.74);
-    --t2i-card-solid: #14151c;
+    --t2i-bg: #08080b;
+    --t2i-card: rgba(12, 12, 16, 0.84);
+    --t2i-card-solid: #121217;
     --t2i-field: rgba(255, 255, 255, 0.035);
     --t2i-field-hover: rgba(255, 255, 255, 0.065);
     --t2i-field-active: rgba(255, 255, 255, 0.095);
-    --t2i-line: rgba(255, 255, 255, 0.065);
+    --t2i-line: rgba(255, 255, 255, 0.07);
     --t2i-line-strong: rgba(255, 255, 255, 0.13);
     --t2i-text: #ededf2;
-    --t2i-text-2: #9ca1b2;
-    --t2i-text-3: #666b7e;
-    --t2i-radius: 16px;
-    --t2i-radius-md: 11px;
-    --t2i-radius-sm: 8px;
+    --t2i-text-2: #a7aabb;
+    --t2i-text-3: #7c8093;
+    --t2i-radius: 14px;
+    --t2i-radius-md: 10px;
+    --t2i-radius-sm: 7px;
     --t2i-font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
     /* State colours. Overridden per activity state below. */
@@ -139,10 +139,10 @@ body.t2i-minimal .t2i-orbs {
 body.t2i-minimal .t2i-orb {
     position: absolute;
     border-radius: 50%;
-    opacity: 0.72;
-    filter: blur(88px);
+    opacity: 0.95;
+    filter: blur(70px);
     will-change: transform;
-    background: radial-gradient(circle at 50% 50%, var(--orb) 0%, transparent 70%);
+    background: radial-gradient(circle at 50% 50%, var(--orb) 0%, color-mix(in srgb, var(--orb) 55%, transparent) 38%, transparent 68%);
     /* Animating the registered --orb property cross-fades the colour when the state changes. */
     transition: --orb 1.6s ease, opacity 1.2s ease;
 }
@@ -150,28 +150,28 @@ body.t2i-minimal .t2i-orb-1 {
     --orb: var(--t2i-orb-a);
     width: 52vmax;
     height: 52vmax;
-    left: -18vmax;
-    top: -22vmax;
+    left: 18vw;
+    top: -20vmax;
     animation: t2i-orb-drift-1 30s ease-in-out infinite alternate;
 }
 body.t2i-minimal .t2i-orb-2 {
     --orb: var(--t2i-orb-b);
     width: 44vmax;
     height: 44vmax;
-    right: -14vmax;
-    top: -8vh;
+    right: -10vmax;
+    top: 10vh;
     animation: t2i-orb-drift-2 36s ease-in-out infinite alternate;
 }
 body.t2i-minimal .t2i-orb-3 {
     --orb: var(--t2i-orb-c);
     width: 40vmax;
     height: 40vmax;
-    left: 26vw;
-    bottom: -26vmax;
+    left: -14vmax;
+    bottom: -20vmax;
     animation: t2i-orb-drift-3 42s ease-in-out infinite alternate;
 }
 body.t2i-minimal[data-t2i-state="generating"] .t2i-orb {
-    opacity: 0.9;
+    opacity: 1;
     animation-duration: 14s;
 }
 body.t2i-minimal[data-t2i-state="error"] .t2i-orb {
@@ -202,8 +202,8 @@ body.t2i-minimal > .nav-tabs {
     display: flex;
     align-items: center;
     gap: 2px;
-    height: 48px;
-    padding: 0 16px;
+    height: 52px;
+    padding: 0 20px;
     background: transparent;
     background-image: none;
     border: none;
@@ -294,8 +294,20 @@ body.t2i-minimal .current_image_batch,
 body.t2i-minimal .t2i-bottom-bar {
     background-color: var(--t2i-card) !important;
     background-image: none !important;
-    border: 1px solid var(--t2i-line);
-    border-radius: var(--t2i-radius);
+    border: none;
+    border-radius: 0;
+}
+body.t2i-minimal .t2i-top-bar-container {
+    border-top: 1px solid var(--t2i-line);
+}
+body.t2i-minimal .input-sidebar {
+    border-right: 1px solid var(--t2i-line);
+}
+body.t2i-minimal .current_image_batch {
+    border-left: 1px solid var(--t2i-line);
+}
+body.t2i-minimal .t2i-bottom-bar {
+    border-top: 1px solid var(--t2i-line);
 }
 body.t2i-minimal .input-sidebar .tab-content,
 body.t2i-minimal .current_image_batch .tab-content,
@@ -493,7 +505,7 @@ body.t2i-minimal .select2-container--bootstrap-5 .select2-dropdown {
     background-color: var(--t2i-card-solid);
     border: 1px solid var(--t2i-line-strong);
     border-radius: 12px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    box-shadow: none;
 }
 
 /* ---------- Buttons ---------- */
@@ -571,7 +583,7 @@ body.t2i-minimal .current_image {
 }
 body.t2i-minimal .current-image-img {
     border-radius: var(--t2i-radius);
-    box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.9);
+    border: 1px solid var(--t2i-line-strong);
 }
 body.t2i-minimal .welcome_message {
     color: var(--t2i-text-2);
@@ -609,9 +621,13 @@ body.t2i-minimal .alt_prompt_region {
     background-color: var(--t2i-card-solid) !important;
     background-image: none !important;
     border: 1px solid var(--t2i-line-strong);
-    border-radius: 18px;
-    box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.85);
+    border-radius: 16px;
+    box-shadow: none;
     padding: 10px 12px 12px 12px;
+    transition: border-color 0.2s;
+}
+body.t2i-minimal .alt_prompt_region:focus-within {
+    border-color: var(--t2i-ring);
 }
 body.t2i-minimal .alt_prompt_textbox {
     background-color: transparent !important;
@@ -656,8 +672,8 @@ body.t2i-minimal .alt-text-add-button:hover {
     color: var(--t2i-text) !important;
 }
 body.t2i-minimal .alt-prompt-buttons {
-    border-radius: 12px !important;
-    height: 3.4rem;
+    border-radius: 11px !important;
+    height: 3.2rem;
     box-shadow: none !important;
 }
 body.t2i-minimal .alt-prompt-generate-button {
@@ -759,7 +775,7 @@ body.t2i-minimal .bottom-info-bar-container {
     align-items: center;
     gap: 8px 18px;
     padding: 0 16px;
-    height: 40px;
+    height: 42px;
     border-bottom: 1px solid var(--t2i-line);
     color: var(--t2i-text-2);
     font-size: 12.5px;
@@ -809,7 +825,7 @@ body.t2i-minimal .sui_popover_model {
     background-color: var(--t2i-card-solid);
     border: 1px solid var(--t2i-line-strong);
     border-radius: 12px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    box-shadow: none;
     padding: 6px;
     color: var(--t2i-text);
 }
@@ -837,7 +853,7 @@ body.t2i-minimal .modal-content {
     background-color: var(--t2i-card-solid) !important;
     border: 1px solid var(--t2i-line-strong);
     border-radius: 16px;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+    box-shadow: none;
 }
 body.t2i-minimal .modal-header,
 body.t2i-minimal .modal-footer {
