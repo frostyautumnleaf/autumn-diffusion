@@ -685,6 +685,14 @@ body.t2i-minimal .alt-text-add-button:hover {
     border-color: var(--t2i-ring) !important;
     color: var(--t2i-text) !important;
 }
+/* Vertically centre the button group and the attach button against the two text boxes. */
+body.t2i-minimal .alt-prompt-buttons-wrapper,
+body.t2i-minimal .alt-text-add-button-wrapper {
+    align-self: center;
+}
+body.t2i-minimal .alt-text-add-button {
+    top: -14px;
+}
 body.t2i-minimal .alt-prompt-buttons {
     height: 2.9rem;
     padding: 0 18px;
