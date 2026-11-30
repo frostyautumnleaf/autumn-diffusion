@@ -714,6 +714,16 @@ function imagePromptAddImageData(data, mediaType, fileData = data, fileName = nu
         imageRemoveButton.addEventListener('click', () => {
             imagePromptRemoveMedia(imageContainer.querySelector('.alt-prompt-image'));
         });
+        imageContainer.addEventListener('click', (e) => {
+            if (e.target.closest('.alt-prompt-image-container-header')) {
+                return;
+            }
+            let media = imageContainer.querySelector('.alt-prompt-image');
+            if (media && media.tagName != 'AUDIO') {
+                // Open the attachment full-size in the popup viewer (audio keeps its own inline player controls).
+                imageFullView.showImage(media.src, '{}');
+            }
+        });
         imageHeader.addEventListener('contextmenu', (e) => {
             e.preventDefault();
             e.stopPropagation();
