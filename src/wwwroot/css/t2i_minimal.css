@@ -598,8 +598,6 @@ body.t2i-minimal .welcome_message {
     color: var(--t2i-text-2);
     font-size: 14px;
     line-height: 1.6;
-    padding: 28px 28px;
-    max-width: 58ch;
 }
 body.t2i-minimal .current-image-data .param_view_block,
 body.t2i-minimal .param_view_block {
