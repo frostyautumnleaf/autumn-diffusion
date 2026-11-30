@@ -838,13 +838,19 @@ body.t2i-minimal .alt-prompt-added-image-area {
 }
 body.t2i-minimal .alt-prompt-image-container {
     position: relative;
-    display: inline-flex;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    /* Every attachment tile is exactly the same size: a 26px title bar plus a square media area. */
+    width: 132px;
+    height: 158px;
     margin: 0;
+    padding-top: 26px;
     background-color: var(--t2i-field);
     border: 1px solid var(--t2i-line-strong);
     border-radius: 12px;
     overflow: hidden;
-    padding-top: 26px;
     transition: border-color 0.2s;
 }
 body.t2i-minimal .alt-prompt-image-container:hover {
@@ -871,10 +877,25 @@ body.t2i-minimal .alt-prompt-image-container-header-text {
 }
 body.t2i-minimal .alt-prompt-image {
     display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
     margin: 0;
-    max-height: 112px;
-    min-width: 96px;
     border-radius: 0;
+    /* Fill the tile instead of shrinking the media to fit, cropping the overflow evenly. Clicking opens the full-size popup. */
+    object-fit: cover;
+    cursor: zoom-in;
+}
+body.t2i-minimal audio.alt-prompt-image {
+    flex: 0 0 auto;
+    align-self: center;
+    width: calc(100% - 12px);
+    height: 40px;
+    margin: auto 6px;
+    cursor: default;
 }
 body.t2i-minimal .alt-prompt-image-container-menu-button,
 body.t2i-minimal .alt-prompt-image-container-remove-button {
