@@ -1,0 +1,825 @@
+/*
+ * Minimal dark redesign of the Generate (Text2Image) page.
+ * Everything is scoped under body.t2i-minimal, which Text2Image.cshtml sets, so other pages are untouched.
+ * Layout geometry is deliberately left alone: layout.js measures and positions panels, so this sheet only changes
+ * colour, surface, type, spacing inside panels, and control styling.
+ */
+
+/* ---------- Tokens ---------- */
+
+/* Registered so the orb colour can cross-fade when the activity state changes. */
+@property --orb {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
+body.t2i-minimal {
+    --t2i-bg: #07080c;
+    --t2i-surface: rgba(15, 17, 24, 0.62);
+    --t2i-surface-solid: #11131a;
+    --t2i-surface-raised: rgba(255, 255, 255, 0.04);
+    --t2i-surface-hover: rgba(255, 255, 255, 0.08);
+    --t2i-border: rgba(255, 255, 255, 0.07);
+    --t2i-border-strong: rgba(255, 255, 255, 0.14);
+    --t2i-text: #e8eaf0;
+    --t2i-text-muted: #8b91a3;
+    --t2i-text-faint: #5a6073;
+    --t2i-radius: 14px;
+    --t2i-radius-sm: 9px;
+    /* State colours. The idle palette is overridden by data-t2i-state below. */
+    --t2i-orb-a: #6366f1;
+    --t2i-orb-b: #0ea5e9;
+    --t2i-orb-c: #a855f7;
+    --t2i-accent: #6366f1;
+    --t2i-on-accent: #ffffff;
+
+    /* Map the existing theme variables onto the new palette so every control inherits it. */
+    --background: var(--t2i-bg);
+    --background-panel: var(--t2i-surface-solid);
+    --background-panel-subtle: var(--t2i-surface-raised);
+    --background-soft: var(--t2i-surface-raised);
+    --background-gray: var(--t2i-surface-raised);
+    --background-gray-danger: rgba(244, 63, 94, 0.12);
+    --background-danger: rgba(244, 63, 94, 0.12);
+    --popup-back: var(--t2i-surface-solid);
+    --popup-front: var(--t2i-text);
+    --text: var(--t2i-text);
+    --text-color: var(--t2i-text);
+    --text-soft: var(--t2i-text-muted);
+    --text-strong: #ffffff;
+    --light-border: var(--t2i-border);
+    --border-color: var(--t2i-border-strong);
+    --shadow: var(--t2i-border);
+    --button-border: var(--t2i-border-strong);
+    --button-background: rgba(255, 255, 255, 0.06);
+    --button-background-hover: rgba(255, 255, 255, 0.11);
+    --button-background-disabled: rgba(255, 255, 255, 0.03);
+    --button-foreground: var(--t2i-text-muted);
+    --button-foreground-hover: #ffffff;
+    --button-foreground-disabled: var(--t2i-text-faint);
+    --button-text: var(--t2i-text);
+    --button-shadow: none;
+    --emphasis: var(--t2i-accent);
+    --emphasis-soft: color-mix(in srgb, var(--t2i-accent) 70%, black);
+    --emphasis-text: var(--t2i-on-accent);
+    --qbutton: var(--t2i-accent);
+    --box-selected-background: color-mix(in srgb, var(--t2i-accent) 16%, transparent);
+    --box-selected-background-stronger: color-mix(in srgb, var(--t2i-accent) 24%, transparent);
+    --box-selected-border: color-mix(in srgb, var(--t2i-accent) 60%, transparent);
+    --box-selected-border-stronger: color-mix(in srgb, var(--t2i-accent) 80%, transparent);
+    --star: #fbbf24;
+    --range-track-color: rgba(255, 255, 255, 0.08);
+    --range-thumb-color: var(--t2i-text);
+    --range-value-color: var(--t2i-accent);
+    --toggle-background: rgba(255, 255, 255, 0.12);
+    --toggle-thumb-color: #ffffff;
+    --toggle-thumb-active: var(--t2i-accent);
+    --toggle-thumb-hover: rgba(255, 255, 255, 0.85);
+    --toggle-thumb-active-hover: color-mix(in srgb, var(--t2i-accent) 85%, white);
+    --danger-button-background: rgba(244, 63, 94, 0.14);
+    --danger-button-background-hover: rgba(244, 63, 94, 0.26);
+    --danger-button-border: rgba(244, 63, 94, 0.35);
+    --danger-button-foreground: #fda4af;
+    --danger-button-foreground-hover: #ffffff;
+    --batch-0: transparent;
+    --batch-1: transparent;
+    --noise-image: none;
+    --panel-gap: 6px;
+    --scrollbar: rgba(255, 255, 255, 0.12);
+    --font-monospace: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+    background-color: var(--t2i-bg);
+    color: var(--t2i-text);
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13.5px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    --bs-body-font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Activity states. Set by t2i_ambient.js on the body. */
+body.t2i-minimal[data-t2i-state="generating"] {
+    --t2i-orb-a: #f59e0b;
+    --t2i-orb-b: #f97316;
+    --t2i-orb-c: #ec4899;
+    --t2i-accent: #f59e0b;
+    --t2i-on-accent: #1a1204;
+}
+body.t2i-minimal[data-t2i-state="success"] {
+    --t2i-orb-a: #10b981;
+    --t2i-orb-b: #14b8a6;
+    --t2i-orb-c: #38bdf8;
+    --t2i-accent: #10b981;
+    --t2i-on-accent: #03140e;
+}
+body.t2i-minimal[data-t2i-state="error"] {
+    --t2i-orb-a: #f43f5e;
+    --t2i-orb-b: #ef4444;
+    --t2i-orb-c: #fb7185;
+    --t2i-accent: #f43f5e;
+    --t2i-on-accent: #ffffff;
+}
+
+/* ---------- Ambient orbs ---------- */
+
+body.t2i-minimal .t2i-orbs {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+body.t2i-minimal .t2i-orb {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.8;
+    filter: blur(64px);
+    will-change: transform;
+    background: radial-gradient(circle at 50% 50%, var(--orb) 0%, transparent 68%);
+    /* Registering --orb as a colour lets the orb colour cross-fade when the state changes. */
+    transition: --orb 1.6s ease, opacity 1.2s ease;
+}
+body.t2i-minimal .t2i-orb-1 {
+    --orb: var(--t2i-orb-a);
+    width: 48vmax;
+    height: 48vmax;
+    left: -14vmax;
+    top: -18vmax;
+    animation: t2i-orb-drift-1 28s ease-in-out infinite alternate;
+}
+body.t2i-minimal .t2i-orb-2 {
+    --orb: var(--t2i-orb-b);
+    width: 42vmax;
+    height: 42vmax;
+    right: -16vmax;
+    top: 14vh;
+    animation: t2i-orb-drift-2 34s ease-in-out infinite alternate;
+}
+body.t2i-minimal .t2i-orb-3 {
+    --orb: var(--t2i-orb-c);
+    width: 36vmax;
+    height: 36vmax;
+    left: 34vw;
+    bottom: -22vmax;
+    animation: t2i-orb-drift-3 40s ease-in-out infinite alternate;
+}
+body.t2i-minimal[data-t2i-state="generating"] .t2i-orb {
+    opacity: 0.85;
+    animation-duration: 12s;
+}
+body.t2i-minimal[data-t2i-state="error"] .t2i-orb {
+    opacity: 0.75;
+}
+
+@keyframes t2i-orb-drift-1 {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(10vw, 8vh, 0) scale(1.12); }
+}
+@keyframes t2i-orb-drift-2 {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(-12vw, 10vh, 0) scale(0.92); }
+}
+@keyframes t2i-orb-drift-3 {
+    from { transform: translate3d(0, 0, 0) scale(0.95); }
+    to { transform: translate3d(-8vw, -12vh, 0) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.t2i-minimal .t2i-orb {
+        animation: none;
+    }
+}
+
+/* ---------- Top navigation ---------- */
+
+body.t2i-minimal .nav-tabs {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+body.t2i-minimal > .nav-tabs {
+    padding: 8px 14px 0;
+    gap: 2px;
+    position: relative;
+    z-index: 2;
+}
+body.t2i-minimal .nav-tabs .nav-link {
+    color: var(--t2i-text-muted);
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 500;
+    font-size: 13.5px;
+    transition: color 0.2s, background-color 0.2s;
+}
+body.t2i-minimal .nav-tabs .nav-link:hover {
+    color: var(--t2i-text);
+    background-color: var(--t2i-surface-raised);
+}
+body.t2i-minimal > .nav-tabs .nav-link.active {
+    color: var(--t2i-text);
+    background-color: var(--t2i-surface-hover);
+    box-shadow: inset 0 -2px 0 var(--t2i-accent);
+}
+
+/* Sub-tabs inside panels: quiet underline tabs. */
+body.t2i-minimal .swarm-gen-tab-subnav {
+    padding: 0 8px;
+    border-bottom: 1px solid var(--t2i-border);
+    margin-bottom: 0;
+    gap: 2px;
+}
+body.t2i-minimal .swarm-gen-tab-subnav .nav-link {
+    font-size: 12.5px;
+    padding: 9px 10px 8px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: inset 0 -2px 0 transparent;
+}
+body.t2i-minimal .swarm-gen-tab-subnav .nav-link.active {
+    color: var(--t2i-text);
+    background: transparent;
+    box-shadow: inset 0 -2px 0 var(--t2i-accent);
+}
+
+/* ---------- Panels (cards) ---------- */
+
+body.t2i-minimal .tab-content,
+body.t2i-minimal .main-image-area,
+body.t2i-minimal .t2i-top-bar-container,
+body.t2i-minimal .t2i-top-bar,
+body.t2i-minimal .current_image_wrapbox {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+body.t2i-minimal .input-sidebar,
+body.t2i-minimal .current_image_batch,
+body.t2i-minimal .t2i-bottom-bar {
+    background-color: var(--t2i-surface) !important;
+    background-image: none !important;
+    border: 1px solid var(--t2i-border);
+    border-radius: var(--t2i-radius);
+}
+body.t2i-minimal .input-sidebar .tab-content,
+body.t2i-minimal .current_image_batch .tab-content,
+body.t2i-minimal .t2i-bottom-bar .tab-content {
+    background-color: transparent !important;
+}
+body.t2i-minimal .splitter-bar {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+body.t2i-minimal .splitter-bar:hover {
+    background-color: color-mix(in srgb, var(--t2i-accent) 55%, transparent) !important;
+    box-shadow: none !important;
+}
+body.t2i-minimal .t2i-split-quickbutton {
+    color: var(--t2i-text-muted);
+    border-radius: 6px;
+}
+body.t2i-minimal .t2i-split-quickbutton:hover {
+    background-color: var(--t2i-surface-hover);
+    color: var(--t2i-text);
+}
+
+/* ---------- Left inputs panel ---------- */
+
+body.t2i-minimal .main_inputs_area_wrapper {
+    padding: 14px 16px 14px 16px !important;
+}
+body.t2i-minimal .main_inputs_filter {
+    background-color: var(--t2i-surface-raised);
+    border: 1px solid var(--t2i-border) !important;
+    border-radius: var(--t2i-radius-sm) !important;
+    padding: 7px 12px;
+    margin-bottom: 10px;
+    color: var(--t2i-text);
+}
+body.t2i-minimal .main_inputs_filter:focus {
+    border-color: color-mix(in srgb, var(--t2i-accent) 60%, transparent) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--t2i-accent) 16%, transparent);
+    outline: none;
+}
+body.t2i-minimal .advanced_input_checkbox {
+    background-color: transparent;
+    color: var(--t2i-text-muted);
+    font-size: 12.5px;
+}
+body.t2i-minimal .input-group {
+    background-color: transparent;
+    border: none;
+    border-top: 1px solid var(--t2i-border);
+    border-radius: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 2px;
+    max-width: none;
+}
+body.t2i-minimal .input-group.input-group-closed {
+    border-top: 1px solid var(--t2i-border);
+    background-color: transparent;
+}
+body.t2i-minimal .input-group .input-group-header {
+    color: var(--t2i-text);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 2px;
+}
+body.t2i-minimal .input-group .input-group-header:hover {
+    color: #ffffff;
+}
+body.t2i-minimal .input-group .auto-symbol {
+    background: transparent;
+    box-shadow: none;
+    color: var(--t2i-text-faint) !important;
+    border-radius: 4px;
+    width: 18px;
+}
+body.t2i-minimal .input-group .input-group-header:hover .auto-symbol {
+    background-color: var(--t2i-surface-hover);
+    color: var(--t2i-text) !important;
+}
+body.t2i-minimal .input-group-header-activated .auto-symbol {
+    background: transparent !important;
+    color: var(--t2i-accent) !important;
+}
+body.t2i-minimal .input-group.input-group-open .input-group-content {
+    background-color: transparent;
+    border-radius: 0 !important;
+}
+body.t2i-minimal .input-group .input-group-content {
+    padding-bottom: 8px;
+}
+body.t2i-minimal .input-group .input-group-content > div {
+    padding: 4px 2px;
+}
+body.t2i-minimal .input-group .auto-input-name,
+body.t2i-minimal .auto-input-name {
+    color: var(--t2i-text-muted);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+body.t2i-minimal .auto-input-description {
+    color: var(--t2i-text-faint);
+}
+
+/* Inputs, dropdowns, number boxes */
+body.t2i-minimal .auto-text,
+body.t2i-minimal .auto-dropdown,
+body.t2i-minimal .auto-slider-number,
+body.t2i-minimal .input-group input[type="number"],
+body.t2i-minimal .form-control,
+body.t2i-minimal .form-select,
+body.t2i-minimal .current_model_view,
+body.t2i-minimal select {
+    background-color: var(--t2i-surface-raised);
+    color: var(--t2i-text);
+    border: 1px solid var(--t2i-border);
+    border-radius: var(--t2i-radius-sm);
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+body.t2i-minimal .auto-text:hover,
+body.t2i-minimal .auto-dropdown:hover,
+body.t2i-minimal .input-group input[type="number"]:hover,
+body.t2i-minimal select:hover {
+    background-color: var(--t2i-surface-hover);
+}
+body.t2i-minimal .auto-text:focus,
+body.t2i-minimal .auto-dropdown:focus,
+body.t2i-minimal .auto-slider-number:focus,
+body.t2i-minimal .input-group input[type="number"]:focus,
+body.t2i-minimal .form-control:focus,
+body.t2i-minimal select:focus {
+    outline: none;
+    border-color: color-mix(in srgb, var(--t2i-accent) 60%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--t2i-accent) 16%, transparent);
+}
+body.t2i-minimal .auto-text,
+body.t2i-minimal .input-group .auto-text {
+    margin-top: 4px;
+    padding: 6px 10px !important;
+}
+body.t2i-minimal .auto-dropdown option {
+    background-color: var(--t2i-surface-solid);
+    color: var(--t2i-text);
+}
+body.t2i-minimal .auto-input-prompt-tokencount {
+    color: var(--t2i-text-faint);
+}
+
+/* Sliders */
+body.t2i-minimal .auto-slider-range-wrapper {
+    background: linear-gradient(to right, var(--t2i-accent) 0%, var(--t2i-accent) var(--range-value), rgba(255, 255, 255, 0.08) var(--range-value), rgba(255, 255, 255, 0.08) 100%);
+    box-shadow: none;
+    border-radius: 999px;
+    height: 3px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+body.t2i-minimal .auto-slider-range::-webkit-slider-thumb {
+    background: #ffffff;
+    border: 2px solid var(--t2i-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--t2i-accent) 18%, transparent);
+}
+body.t2i-minimal .auto-slider-range::-moz-range-thumb {
+    background: #ffffff;
+    border: 2px solid var(--t2i-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--t2i-accent) 18%, transparent);
+}
+
+/* Checkboxes and toggles */
+body.t2i-minimal .form-check-input:checked {
+    background-color: var(--t2i-accent);
+    border-color: var(--t2i-accent);
+}
+body.t2i-minimal .form-check-input:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--t2i-accent) 18%, transparent);
+}
+
+/* Select2 */
+body.t2i-minimal .select2-container--bootstrap-5 .select2-selection {
+    background-color: var(--t2i-surface-raised);
+    border: 1px solid var(--t2i-border);
+    border-radius: var(--t2i-radius-sm);
+}
+body.t2i-minimal .select2-container--bootstrap-5 .select2-dropdown {
+    background-color: var(--t2i-surface-solid);
+    border: 1px solid var(--t2i-border-strong);
+    border-radius: 10px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Buttons ---------- */
+
+body.t2i-minimal .basic-button {
+    background-color: var(--t2i-surface-raised);
+    color: var(--t2i-text) !important;
+    border: 1px solid var(--t2i-border-strong);
+    border-radius: 9px;
+    font-weight: 500;
+    box-shadow: none !important;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+}
+body.t2i-minimal .basic-button:hover {
+    background-color: var(--t2i-surface-hover);
+    color: #ffffff !important;
+}
+body.t2i-minimal .basic-button:active {
+    transform: scale(0.98);
+}
+body.t2i-minimal .basic-button.btn-primary {
+    background-color: var(--t2i-accent) !important;
+    color: var(--t2i-on-accent) !important;
+    border-color: transparent;
+    transition: background-color 0.6s, color 0.6s;
+}
+body.t2i-minimal .basic-button.btn-primary:hover {
+    background-color: color-mix(in srgb, var(--t2i-accent) 82%, white) !important;
+}
+body.t2i-minimal .basic-button:disabled {
+    background-color: transparent;
+    color: var(--t2i-text-faint) !important;
+    border-color: var(--t2i-border);
+}
+body.t2i-minimal .text_button {
+    background-color: transparent;
+    color: var(--t2i-text-muted);
+    text-decoration: none;
+}
+body.t2i-minimal .text_button:hover {
+    color: var(--t2i-text);
+}
+body.t2i-minimal .refresh-button {
+    background-color: transparent;
+    border-color: var(--t2i-border);
+    color: var(--t2i-text-muted);
+}
+body.t2i-minimal .refresh-button:hover {
+    background-color: var(--t2i-surface-hover);
+    color: var(--t2i-text);
+}
+
+/* Interrupt / danger */
+body.t2i-minimal .interrupt-button {
+    background-color: rgba(244, 63, 94, 0.16);
+    color: #fda4af;
+    border: 1px solid rgba(244, 63, 94, 0.35);
+    border-radius: 9px;
+}
+body.t2i-minimal .interrupt-button:hover {
+    background-color: rgba(244, 63, 94, 0.3);
+    color: #ffffff;
+}
+body.t2i-minimal .interrupt-button-none {
+    background-color: transparent;
+    opacity: 0.35;
+}
+
+/* ---------- Centre: image stage ---------- */
+
+body.t2i-minimal .current_image {
+    border: none;
+    padding: 18px 18px 0 18px;
+    background: transparent;
+}
+body.t2i-minimal .current-image-img {
+    border-radius: var(--t2i-radius);
+    box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.85);
+}
+body.t2i-minimal .welcome_message {
+    color: var(--t2i-text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 24px 28px;
+    max-width: 60ch;
+}
+body.t2i-minimal .current-image-data .param_view_block,
+body.t2i-minimal .param_view_block {
+    background-color: var(--t2i-surface-raised);
+    border: 1px solid var(--t2i-border);
+    border-radius: 6px;
+    color: var(--t2i-text-muted);
+}
+body.t2i-minimal .t2i-area-quicktools {
+    background-color: var(--t2i-surface);
+    border: 1px solid var(--t2i-border-strong);
+    border-radius: 999px !important;
+    color: var(--t2i-text-muted);
+    box-shadow: none !important;
+    padding: 4px 12px !important;
+    font-weight: 500;
+    font-size: 12.5px;
+    margin-top: 0;
+}
+body.t2i-minimal .t2i-area-quicktools:hover {
+    color: var(--t2i-text);
+    background-color: var(--t2i-surface-hover);
+}
+
+/* ---------- Prompt bar (floating command card) ---------- */
+
+body.t2i-minimal .alt_prompt_region {
+    background-color: var(--t2i-surface-solid) !important;
+    background-image: none !important;
+    border: 1px solid var(--t2i-border-strong);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.8);
+    padding: 10px 12px 10px 10px;
+}
+body.t2i-minimal .alt_prompt_textbox {
+    background-color: transparent !important;
+    border: none;
+    border-radius: 10px;
+    box-shadow: none !important;
+    color: var(--t2i-text);
+    font-size: 14.5px;
+    line-height: 1.5;
+    padding: 7px 10px;
+    min-width: 0;
+    transition: background-color 0.2s;
+}
+body.t2i-minimal .alt_prompt_textbox:focus {
+    background-color: var(--t2i-surface-raised) !important;
+    outline: none;
+}
+body.t2i-minimal .alt_prompt_textbox::placeholder {
+    color: var(--t2i-text-faint) !important;
+    opacity: 1;
+}
+body.t2i-minimal .alt-negativeprompt-textbox-invalid {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+body.t2i-minimal .alt-text-tokencount {
+    color: var(--t2i-text-faint);
+    font-size: 11px;
+}
+body.t2i-minimal .alt-text-add-button {
+    background-color: var(--t2i-surface-raised) !important;
+    border: 1px solid var(--t2i-border-strong) !important;
+    color: var(--t2i-text-muted) !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    width: 28px;
+    height: 28px;
+}
+body.t2i-minimal .alt-text-add-button:hover {
+    background-color: var(--t2i-surface-hover) !important;
+    color: var(--t2i-text) !important;
+}
+body.t2i-minimal .alt-prompt-buttons {
+    border-radius: 12px !important;
+    height: 3.6rem;
+    box-shadow: none !important;
+}
+body.t2i-minimal .alt-prompt-generate-button {
+    background: var(--t2i-accent) !important;
+    color: var(--t2i-on-accent) !important;
+    border: none !important;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    padding: 0 18px;
+    margin-left: 10px;
+    transition: background-color 0.6s, color 0.6s, transform 0.1s;
+}
+body.t2i-minimal .alt-prompt-generate-button:hover {
+    background: color-mix(in srgb, var(--t2i-accent) 82%, white) !important;
+    color: var(--t2i-on-accent) !important;
+}
+body.t2i-minimal .alt-prompt-generate-button:active {
+    transform: scale(0.98);
+}
+body.t2i-minimal .alt-prompt-center-button {
+    /* The theme colours this button with an ID rule that reads --emphasis-text from the element, so override it here. */
+    --emphasis-text: var(--t2i-text);
+    background: var(--t2i-surface-raised) !important;
+    color: var(--t2i-text) !important;
+    border: 1px solid var(--t2i-border-strong) !important;
+    margin-left: 6px;
+    padding: 0 10px;
+}
+body.t2i-minimal .alt-prompt-center-button:hover {
+    background: var(--t2i-surface-hover) !important;
+    color: var(--t2i-text) !important;
+}
+body.t2i-minimal .alt-interrupt {
+    background: rgba(244, 63, 94, 0.16) !important;
+    color: #fda4af !important;
+    border: 1px solid rgba(244, 63, 94, 0.35) !important;
+    margin-left: 6px;
+    padding: 0 12px;
+}
+body.t2i-minimal .alt-interrupt:hover {
+    background: rgba(244, 63, 94, 0.3) !important;
+    color: #ffffff !important;
+}
+body.t2i-minimal .alt-prompt-image-container {
+    border-radius: 10px;
+    border: 1px solid var(--t2i-border-strong);
+}
+body.t2i-minimal .image-clear-button {
+    font-size: 12px;
+}
+
+/* ---------- Right: batch column ---------- */
+
+body.t2i-minimal .batch-gear-button {
+    background-color: var(--t2i-surface-raised);
+    color: var(--t2i-text-muted);
+    border: 1px solid var(--t2i-border);
+    border-radius: 8px;
+    top: 0.6rem !important;
+    left: 0.6rem;
+    height: 1.7rem;
+    width: 1.7rem;
+    line-height: 1.4rem;
+    text-align: center;
+}
+body.t2i-minimal .batch-gear-button:hover {
+    background-color: var(--t2i-surface-hover);
+    color: var(--t2i-text);
+}
+body.t2i-minimal .current_image_batch_core {
+    padding: 14px;
+    padding-top: 52px;
+}
+body.t2i-minimal .image-block {
+    border-radius: 10px;
+    border: 1px solid transparent;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+body.t2i-minimal .image-block:hover,
+body.t2i-minimal .image-block.image-block-current {
+    border-color: var(--box-selected-border-stronger);
+}
+body.t2i-minimal .image-block-starred {
+    box-shadow: 0 0 0 1px var(--star);
+}
+body.t2i-minimal .image-preview-progress-wrapper {
+    border-radius: 999px;
+}
+body.t2i-minimal .image-preview-progress-overall,
+body.t2i-minimal .image-preview-progress-current {
+    background-color: var(--t2i-accent);
+    transition: background-color 0.6s;
+}
+
+/* ---------- Bottom: status line and browser tabs ---------- */
+
+body.t2i-minimal .bottom-info-bar-container {
+    border-bottom: 1px solid var(--t2i-border);
+    padding: 8px 14px;
+    color: var(--t2i-text-muted);
+    font-size: 12.5px;
+    gap: 6px 4px;
+    align-items: center;
+}
+body.t2i-minimal .bottom-info-bar-component {
+    border-left: none;
+    padding: 2px 10px 2px 0;
+    margin-right: 10px;
+}
+body.t2i-minimal .bottom-info-bar-component b {
+    color: var(--t2i-text-faint);
+    font-weight: 500;
+    margin-right: 2px;
+}
+body.t2i-minimal .num_jobs_span {
+    color: var(--t2i-accent);
+    font-weight: 500;
+    transition: color 0.6s;
+}
+body.t2i-minimal .current_model_view {
+    padding: 2px 8px;
+    font-weight: 500;
+    color: var(--t2i-text);
+}
+body.t2i-minimal .path-list-part {
+    border-bottom-color: var(--t2i-text-faint);
+}
+body.t2i-minimal .browser_container {
+    background-color: transparent;
+}
+body.t2i-minimal .model-block {
+    background-color: var(--t2i-surface-raised);
+    border: 1px solid var(--t2i-border);
+    border-radius: var(--t2i-radius-sm);
+}
+body.t2i-minimal .model-block:hover,
+body.t2i-minimal .model-selected {
+    border-color: var(--box-selected-border-stronger) !important;
+}
+
+/* ---------- Popovers, modals and menus ---------- */
+
+body.t2i-minimal .sui-popover,
+body.t2i-minimal .sui_popover_model {
+    background-color: var(--t2i-surface-solid);
+    border: 1px solid var(--t2i-border-strong);
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    padding: 6px;
+    color: var(--t2i-text);
+}
+body.t2i-minimal .sui_popover_model_button {
+    border-radius: 7px;
+    padding: 6px 10px;
+    min-height: 1.6rem;
+    line-height: 1.4rem;
+    color: var(--t2i-text);
+    transition: background-color 0.15s;
+}
+body.t2i-minimal .sui_popover_model_button:hover {
+    background-color: var(--t2i-surface-hover);
+}
+body.t2i-minimal .sui_popover_model_button_selected {
+    background-color: color-mix(in srgb, var(--t2i-accent) 18%, transparent);
+}
+body.t2i-minimal .sui_popover_text_input {
+    background-color: var(--t2i-surface-raised);
+    border: 1px solid var(--t2i-border);
+    border-radius: 7px;
+    color: var(--t2i-text);
+}
+body.t2i-minimal .modal-content {
+    background-color: var(--t2i-surface-solid) !important;
+    border: 1px solid var(--t2i-border-strong);
+    border-radius: 16px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+body.t2i-minimal .modal-header,
+body.t2i-minimal .modal-footer {
+    border-color: var(--t2i-border);
+}
+body.t2i-minimal .image_fullview_modal_counter,
+body.t2i-minimal .image_fullview_modal_close {
+    color: var(--t2i-text-muted);
+}
+
+/* ---------- Scrollbars ---------- */
+
+body.t2i-minimal * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+body.t2i-minimal ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+body.t2i-minimal ::-webkit-scrollbar-track {
+    background: transparent;
+}
+body.t2i-minimal ::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+body.t2i-minimal ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+}
+

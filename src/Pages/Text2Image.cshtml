@@ -1,11 +1,13 @@
 @page
 @{
     ViewData["Title"] = "Page is loading...";
+    ViewData["body_class"] = "t2i-minimal";
     GeneratePageModel pageModel = new(HttpContext);
     string doCheckForUpdates = Program.ServerSettings.Maintenance.CheckForUpdates ? "true" : "false";
 }
 @section Header {
     <link rel="stylesheet" href="css/genpage.css?vary=@Utilities.VaryID" />
+    <link rel="stylesheet" href="css/t2i_minimal.css?vary=@Utilities.VaryID" />
 }
 
 @if (!Program.ServerSettings.IsInstalled)
@@ -48,6 +50,11 @@
     }
 </script>
 
+<div class="t2i-orbs" aria-hidden="true">
+    <span class="t2i-orb t2i-orb-1"></span>
+    <span class="t2i-orb t2i-orb-2"></span>
+    <span class="t2i-orb t2i-orb-3"></span>
+</div>
 <ul class="nav nav-tabs" role="tablist" id="toptablist">
     <li class="nav-item" role="presentation" data-requiredpermission="comfy_dynamic_custom_workflows,simple_tab">
         <a class="nav-link translate" data-bs-toggle="tab" href="#Simple" id="simpletabbutton" aria-selected="false" tabindex="-1" role="tab">Simple</a>
@@ -117,6 +124,7 @@
     <script src="js/genpage/helpers/settings_editor.js?vary=@Utilities.VaryID"></script>
     <script src="js/genpage/server/logs.js?vary=@Utilities.VaryID"></script>
     <script src="js/genpage/helpers/ui_improvements.js?vary=@Utilities.VaryID"></script>
+    <script src="js/genpage/helpers/t2i_ambient.js?vary=@Utilities.VaryID"></script>
     <script src="js/genpage/helpers/mediacontrols.js?vary=@Utilities.VaryID"></script>
     <script src="js/genpage/helpers/media_editor.js?vary=@Utilities.VaryID"></script>
     @WebServer.PageFooterExtra
