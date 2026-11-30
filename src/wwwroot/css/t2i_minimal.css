@@ -16,7 +16,7 @@
 
 body.t2i-minimal {
     --t2i-bg: #08080b;
-    --t2i-card: rgba(12, 12, 16, 0.84);
+    --t2i-card: rgba(12, 12, 16, 0.7);
     --t2i-card-solid: #121217;
     --t2i-field: rgba(255, 255, 255, 0.035);
     --t2i-field-hover: rgba(255, 255, 255, 0.065);
@@ -76,6 +76,8 @@ body.t2i-minimal {
     --star: #fbbf24;
     --range-track-color: rgba(255, 255, 255, 0.08);
     --range-thumb-color: #ffffff;
+    --range-thumb-width: 14px;
+    --range-thumb-height: 14px;
     --range-value-color: var(--t2i-accent);
     --toggle-background: rgba(255, 255, 255, 0.12);
     --toggle-thumb-color: #ffffff;
@@ -139,8 +141,8 @@ body.t2i-minimal .t2i-orbs {
 body.t2i-minimal .t2i-orb {
     position: absolute;
     border-radius: 50%;
-    opacity: 0.95;
-    filter: blur(70px);
+    opacity: 0.8;
+    filter: blur(80px);
     will-change: transform;
     background: radial-gradient(circle at 50% 50%, var(--orb) 0%, color-mix(in srgb, var(--orb) 55%, transparent) 38%, transparent 68%);
     /* Animating the registered --orb property cross-fades the colour when the state changes. */
@@ -361,7 +363,13 @@ body.t2i-minimal .main_inputs_filter:focus {
     outline: none;
 }
 body.t2i-minimal .advanced_input_checkbox {
-    background-color: transparent;
+    background-color: var(--t2i-card-solid);
+    border-top: 1px solid var(--t2i-line);
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 4px 16px;
+    text-align: left;
     color: var(--t2i-text-3);
     font-size: 12px;
 }
