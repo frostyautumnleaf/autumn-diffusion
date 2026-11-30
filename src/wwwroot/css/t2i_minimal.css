@@ -921,6 +921,151 @@ body.t2i-minimal .image_fullview_modal_close {
     color: var(--t2i-text-2);
 }
 
+/* ---------- Other tabs: Simple, Utilities, User, Server ---------- */
+
+/* Sub-tab strips inside a tab (for example Utilities > Model Downloader). */
+body.t2i-minimal .tab-pane > .nav-tabs:not(.swarm-gen-tab-subnav),
+body.t2i-minimal .tab-pane > div > .nav-tabs:not(.swarm-gen-tab-subnav) {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 46px;
+    padding: 0 20px;
+    background: var(--t2i-card);
+    border: none;
+    border-top: 1px solid var(--t2i-line);
+    border-bottom: 1px solid var(--t2i-line);
+}
+body.t2i-minimal .tab-pane .nav-tabs:not(.swarm-gen-tab-subnav) .nav-link {
+    padding: 6px 12px;
+    border-radius: var(--t2i-radius-sm);
+}
+body.t2i-minimal .tab-pane .nav-tabs:not(.swarm-gen-tab-subnav) .nav-link.active {
+    color: var(--t2i-text);
+    background-color: var(--t2i-field-active);
+}
+
+/* Cards become flat sections: one hairline border, a quiet title row, no fill inside. */
+body.t2i-minimal .card {
+    background-color: var(--t2i-card);
+    border: 1px solid var(--t2i-line) !important;
+    border-radius: var(--t2i-radius);
+    color: var(--t2i-text);
+    overflow: hidden;
+}
+body.t2i-minimal .card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--t2i-line);
+    color: var(--t2i-text-2);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 12px 18px;
+}
+body.t2i-minimal .card-body {
+    background-color: transparent;
+    border-radius: 0;
+    padding: 16px 18px 18px;
+}
+body.t2i-minimal .backend-errored .card-header,
+body.t2i-minimal .backend-errored .card-body {
+    background-color: rgba(244, 63, 94, 0.1);
+}
+body.t2i-minimal .card-body a,
+body.t2i-minimal .card-text a {
+    color: var(--t2i-accent);
+    text-decoration: none;
+    transition: color 0.6s;
+}
+body.t2i-minimal .card-body a:hover,
+body.t2i-minimal .card-text a:hover {
+    text-decoration: underline;
+}
+body.t2i-minimal .card-text {
+    color: var(--t2i-text-2);
+}
+
+/* Boxes inside cards are sections, not more cards. */
+body.t2i-minimal .server-manage-section.border-secondary,
+body.t2i-minimal .server-manage-section.border-success {
+    border: 1px solid var(--t2i-line) !important;
+    border-radius: var(--t2i-radius-md);
+    background-color: var(--t2i-field);
+    padding: 12px 14px;
+}
+body.t2i-minimal .server-manage-shutdown {
+    border: 1px solid rgba(244, 63, 94, 0.35);
+    border-radius: var(--t2i-radius-md);
+    background-color: rgba(244, 63, 94, 0.06);
+    padding: 12px 14px;
+}
+body.t2i-minimal .server-status-section-title {
+    color: var(--t2i-text);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+body.t2i-minimal .server-status-section + .server-status-section {
+    border-top-color: var(--t2i-line);
+}
+
+/* Tables: no zebra, hairline rows. */
+body.t2i-minimal .simple-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+body.t2i-minimal .simple-table tr:nth-child(odd),
+body.t2i-minimal .simple-table tr:nth-child(even) {
+    background-color: transparent;
+}
+body.t2i-minimal .simple-table tr td,
+body.t2i-minimal .simple-table tr th {
+    border: none;
+    border-bottom: 1px solid var(--t2i-line);
+    padding: 9px 10px;
+    font-size: 12.5px;
+}
+body.t2i-minimal .simple-table tr th {
+    color: var(--t2i-text-3);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+}
+body.t2i-minimal .simple-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Buttons and fields on these pages: a little more room than in the dense generate panels. */
+body.t2i-minimal .card .basic-button,
+body.t2i-minimal .tab-pane .card-body .basic-button {
+    padding: 6px 14px;
+    font-size: 12.5px;
+}
+body.t2i-minimal .basic-button.danger-button {
+    background-color: rgba(244, 63, 94, 0.14);
+    color: #fda4af !important;
+    border-color: rgba(244, 63, 94, 0.35);
+}
+body.t2i-minimal .basic-button.danger-button:hover {
+    background-color: rgba(244, 63, 94, 0.28);
+    color: #ffffff !important;
+}
+body.t2i-minimal .card .auto-text,
+body.t2i-minimal .card .auto-dropdown,
+body.t2i-minimal .card input[type="text"],
+body.t2i-minimal .card input[type="password"] {
+    background-color: var(--t2i-field);
+    border: 1px solid var(--t2i-line);
+    border-radius: var(--t2i-radius-sm);
+    color: var(--t2i-text);
+}
+body.t2i-minimal .card hr {
+    border-color: var(--t2i-line);
+    opacity: 1;
+}
+
 /* ---------- Scrollbars ---------- */
 
 body.t2i-minimal * {
