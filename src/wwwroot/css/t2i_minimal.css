@@ -606,6 +606,10 @@ body.t2i-minimal .current_image.current_image_sideblock > .current-image-extras-
     margin-bottom: auto;
     flex-shrink: 0;
 }
+/* Upstream caps the wrapper at 10rem and lets the content spill out, which breaks centring and clips the bottom rows. */
+body.t2i-minimal .current_image.current_image_sideblock > .current-image-extras-wrapper {
+    max-height: none;
+}
 body.t2i-minimal .current-image-img {
     border-radius: var(--t2i-radius);
 }
