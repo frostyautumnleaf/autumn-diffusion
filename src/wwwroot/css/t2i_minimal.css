@@ -641,6 +641,17 @@ body.t2i-minimal .t2i-area-quicktools {
     font-weight: 500;
     font-size: 12px;
     margin-top: 0;
+    /* layout.js places this at (page root top - 18px), straddling the header and the sidebar, and the header sat on top of
+       its upper half. Raise it above the header and lift it so it is centred inside the 52px header bar. */
+    z-index: 5;
+    box-sizing: border-box;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    transform: translateY(-38px);
+}
+body.t2i-minimal .small-window .t2i-area-quicktools {
+    transform: none;
 }
 body.t2i-minimal .t2i-area-quicktools:hover {
     color: var(--t2i-text);
