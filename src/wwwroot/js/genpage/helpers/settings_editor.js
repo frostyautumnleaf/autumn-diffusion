@@ -164,6 +164,7 @@ function applyThemeSetting(theme_info) {
             let theme_id = themeSelectorElement.value;
             let theme = theme_info[theme_id];
             setCookie('sui_theme_id', theme_id, 365);
+            applyThemeBodyClass(theme_id);
             let themeCss = document.head.querySelectorAll('.theme_sheet_header');
             let oldPaths = Array.from(themeCss).map(x => x.href.split('?')[0]);
             if (theme.css_paths.every(x => oldPaths.some(o => o.endsWith(x)))) {

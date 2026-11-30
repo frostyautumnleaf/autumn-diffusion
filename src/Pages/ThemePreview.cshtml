@@ -2,9 +2,11 @@
 @{
     var themeOverride = Request.Query["theme"].ToString();
     ViewData["theme_override"] = themeOverride;
+    ViewData["body_class"] = "t2i-minimal";
 }
 @section Header {
     <link rel="stylesheet" href="css/genpage.css?vary=@Utilities.VaryID" />
+    <link rel="stylesheet" href="css/t2i_minimal.css?vary=@Utilities.VaryID" />
     <link rel="stylesheet" href="css/themepreview.css?vary=@Utilities.VaryID" />
 }
 <script>
@@ -28,6 +30,11 @@ document.addEventListener('DOMContentLoaded', function() {
     generateInputs();
 });
 </script>
+<div class="t2i-orbs" aria-hidden="true">
+    <span class="t2i-orb t2i-orb-1"></span>
+    <span class="t2i-orb t2i-orb-2"></span>
+    <span class="t2i-orb t2i-orb-3"></span>
+</div>
 <div class="theme_preview-content">
     <div class="theme_preview-item noise-image-bg" id="theme_preview_coreparameters">
         <div class="input-group input-group-open" id="auto-group-coreparameters">

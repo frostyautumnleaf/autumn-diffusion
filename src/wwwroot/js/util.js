@@ -1456,3 +1456,14 @@ function ansiHtml(text) {
     }
     return result;
 }
+
+
+/** Sets the 'theme-(id)' class on the body (and removes any other theme class), so stylesheets can vary by theme even when themes share CSS files. */
+function applyThemeBodyClass(themeId) {
+    for (let cls of Array.from(document.body.classList)) {
+        if (cls.startsWith('theme-')) {
+            document.body.classList.remove(cls);
+        }
+    }
+    document.body.classList.add(`theme-${themeId}`);
+}

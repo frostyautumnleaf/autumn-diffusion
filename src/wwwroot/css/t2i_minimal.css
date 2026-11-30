@@ -1425,6 +1425,37 @@ body.t2i-minimal .card hr {
     opacity: 1;
 }
 
+/* ---------- Solid theme (Modern Dark (Solid)) ----------
+   Same design as the default, but no floating orbs, every panel is opaque, and the page sits on a dark dot pattern.
+   The body gets 'theme-modern_dark_solid' from _Layout.cshtml and applyThemeBodyClass(). */
+
+body.t2i-minimal.theme-modern_dark_solid {
+    --t2i-bg: #09090c;
+    --t2i-card: #0f0f13;
+    --t2i-card-solid: #121217;
+    background-color: var(--t2i-bg);
+    /* Layers, top to bottom: edge vignette, fine neutral dots, sparse accent dots offset between them.
+       The accent dots pick up the activity colour, so the pattern still hints at what is happening. */
+    background-image:
+        radial-gradient(ellipse at 50% 35%, transparent 25%, rgba(9, 9, 12, 0.9) 100%),
+        radial-gradient(circle, rgba(255, 255, 255, 0.16) 1px, transparent 1.6px),
+        radial-gradient(circle, color-mix(in srgb, var(--t2i-accent) 55%, transparent) 1.2px, transparent 2px);
+    background-size: 100% 100%, 20px 20px, 80px 80px;
+    background-position: 0 0, 0 0, 10px 10px;
+    background-attachment: fixed;
+}
+body.t2i-minimal.theme-modern_dark_solid .t2i-orbs {
+    display: none;
+}
+/* The centre stage is the canvas: leave it open so the dot pattern shows behind the image. */
+body.t2i-minimal.theme-modern_dark_solid .main-image-area {
+    background-color: transparent !important;
+}
+body.t2i-minimal.theme-modern_dark_solid .install_output,
+body.t2i-minimal.theme-modern_dark_solid .section_wrapper {
+    background-color: var(--t2i-card);
+}
+
 /* ---------- Scrollbars ---------- */
 
 body.t2i-minimal * {

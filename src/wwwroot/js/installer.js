@@ -48,11 +48,10 @@ class InstallerClass {
 
     themeChanged() {
         let theme = getRadioSelectionInFieldset('theme_selection_field');
-        let css_paths = [`/css/themes/${theme}.css`];
-        let isDark = !['eyesear_white', 'modern_light'].includes(theme);
-        if (theme.startsWith('modern')) {
-            css_paths.unshift('/css/themes/modern.css');
-        }
+        applyThemeBodyClass(theme);
+        // Every installable theme currently shares the Modern Dark stylesheets, variants differ by body class.
+        let css_paths = ['/css/themes/modern.css', '/css/themes/modern_dark.css'];
+        let isDark = true;
         let themeCss = document.head.querySelectorAll('.theme_sheet_header');
         let oldPaths = Array.from(themeCss).map(x => x.href.split('?')[0]);
         if (css_paths.every(x => oldPaths.some(o => o.endsWith(x)))) {

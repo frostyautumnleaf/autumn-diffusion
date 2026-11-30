@@ -112,19 +112,8 @@ public class WebServer
     {
         RegisteredThemes.Clear();
         RegisterTheme(new("modern_dark", "Modern Dark", ["css/themes/modern.css", "css/themes/modern_dark.css"], true));
-        RegisterTheme(new("modern_light", "Modern Light", ["css/themes/modern.css", "css/themes/modern_light.css"], false));
-        RegisterTheme(new("solarized", "Solarized Light", ["css/themes/modern.css", "css/themes/solarized.css"], false));
-        RegisterTheme(new("dark_dreams", "Dark Dreams (Legacy)", ["css/themes/dark_dreams.css"], true));
-        RegisterTheme(new("gravity_blue", "Gravity Blue (Legacy)", ["css/themes/gravity_blue.css"], true));
-        RegisterTheme(new("cyber_swarm", "Cyber Swarm (Legacy)", ["css/themes/cyber_swarm.css"], true));
-        RegisterTheme(new("punked", "Punked (Legacy)", ["css/themes/punked.css"], true));
-        RegisterTheme(new("eyesear_white", "Eyesear White (Legacy)", ["css/themes/eyesear_white.css"], false));
-        RegisterTheme(new("swarmpunk", "Swarm Punk", ["css/themes/modern.css", "css/themes/swarmpunk.css"], true));
-        RegisterTheme(new("beweish", "Beweish", ["css/themes/modern.css", "css/themes/beweish.css"], true));
-        RegisterTheme(new("ctp_mocha", "Catppuccin Mocha", ["css/themes/modern.css", "css/themes/ctp_mocha.css"], true));
-        RegisterTheme(new("ctp_macchiato", "Catppuccin Macchiato", ["css/themes/modern.css", "css/themes/ctp_macchiato.css"], true));
-        RegisterTheme(new("ctp_frappe", "Catppuccin Frappé", ["css/themes/modern.css", "css/themes/ctp_frappe.css"], true));
-        RegisterTheme(new("ctp_latte", "Catppuccin Latte", ["css/themes/modern.css", "css/themes/ctp_latte.css"], false));
+        // Shares the Modern Dark stylesheets, the solid variant (no orbs, opaque panels, dot background) is applied by the 'theme-modern_dark_solid' body class.
+        RegisterTheme(new("modern_dark_solid", "Modern Dark (Solid)", ["css/themes/modern.css", "css/themes/modern_dark.css"], true));
     }
 
     /// <summary>Main prep, called by <see cref="Program"/>, generally should not be touched externally.</summary>
