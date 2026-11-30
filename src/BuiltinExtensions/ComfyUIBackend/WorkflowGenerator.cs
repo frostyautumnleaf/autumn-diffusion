@@ -735,6 +735,27 @@ public partial class WorkflowGenerator
 
     public static List<Func<WorkflowGenerator, int, int>> AltT2VFPSDefaulters = [];
 
+    /// <summary>Returns true if the Image To Video group is set to use the main selected model itself as its video model, while that model is a video model.
+    /// In that case the main pass already generates the video, so a separate Image To Video pass would only redo it from a single frame, at lower quality.</summary>
+    public bool IsImageToVideoUsingMainModel()
+    {
+        return IsVideoModel() && UserInput.TryGet(T2IParamTypes.VideoModel, out T2IModel videoModel) && UserInput.TryGet(T2IParamTypes.Model, out T2IModel mainModel) && videoModel.Name == mainModel.Name;
+    }
+
+    /// <summary>Gets the frame count for a main-pass video model: 'Text2Video Frames' if set, otherwise the Image To Video group's 'Video Frames' when that group is using the main model itself, otherwise the given default.</summary>
+    public int MainVideoFrames(int defaultFrames)
+    {
+        if (UserInput.TryGet(T2IParamTypes.Text2VideoFrames, out int text2VideoFrames))
+        {
+            return text2VideoFrames;
+        }
+        if (IsImageToVideoUsingMainModel() && UserInput.TryGet(T2IParamTypes.VideoFrames, out int videoFrames))
+        {
+            return videoFrames;
+        }
+        return defaultFrames;
+    }
+
     public int Text2VideoFPS()
     {
         if (T2VFPSOverride > 0)
@@ -936,7 +957,7 @@ public partial class WorkflowGenerator
                 ["images"] = img,
                 ["width"] = (int)width,
                 ["height"] = (int)height,
-                ["length"] = UserInput.Get(T2IParamTypes.Text2VideoFrames, 81),
+                ["length"] = MainVideoFrames(81),
                 ["batch_size"] = 1
             });
             string negCombine = CreateNode("ConditioningCombine", new JObject()
@@ -2558,7 +2579,7 @@ public partial class WorkflowGenerator
                 ["audio_vae"] = CurrentAudioVae.Path,
                 ["width"] = width,
                 ["height"] = height,
-                ["length"] = UserInput.Get(T2IParamTypes.Text2VideoFrames, 124),
+                ["length"] = MainVideoFrames(124),
             };
             bool hasAny = false;
             // TODO: Warn or error if max inputs exceeded

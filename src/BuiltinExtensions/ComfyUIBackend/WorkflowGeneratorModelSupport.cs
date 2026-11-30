@@ -393,7 +393,7 @@ public partial class WorkflowGenerator
         }
         else if (IsMochi()) // TODO: use VAE Family
         {
-            int frames = UserInput.Get(T2IParamTypes.Text2VideoFrames, 25);
+            int frames = MainVideoFrames(25);
             return resultVideo(CreateNode("EmptyMochiLatentVideo", new JObject()
             {
                 ["batch_size"] = batchSize,
@@ -404,7 +404,7 @@ public partial class WorkflowGenerator
         }
         else if (IsLTXV()) // TODO: use VAE Family
         {
-            int frames = UserInput.Get(T2IParamTypes.Text2VideoFrames, 97);
+            int frames = MainVideoFrames(97);
             return resultVideo(CreateNode("EmptyLTXVLatentVideo", new JObject()
             {
                 ["batch_size"] = batchSize,
@@ -415,7 +415,7 @@ public partial class WorkflowGenerator
         }
         else if (IsLTXV2()) // TODO: use VAE Family
         {
-            int frames = UserInput.Get(T2IParamTypes.Text2VideoFrames, 97);
+            int frames = MainVideoFrames(97);
             int fps = UserInput.Get(T2IParamTypes.VideoFPS, 24);
             string emptyVideo = CreateNode("EmptyLTXVLatentVideo", new JObject()
             {
@@ -437,7 +437,7 @@ public partial class WorkflowGenerator
         }
         else if (IsMiniMaxH3())
         {
-            int frames = MiniMaxH3AlignFrames(UserInput.Get(T2IParamTypes.Text2VideoFrames, 124));
+            int frames = MiniMaxH3AlignFrames(MainVideoFrames(124));
             int fps = UserInput.Get(T2IParamTypes.VideoFPS, 24);
             string emptyAV = CreateNode("SwarmEmptyMiniMaxH3LatentAV", new JObject()
             {
@@ -475,7 +475,7 @@ public partial class WorkflowGenerator
         }
         else if (IsWanVideo22()) // TODO: use VAE Family
         {
-            int frames = UserInput.Get(T2IParamTypes.Text2VideoFrames, 81);
+            int frames = MainVideoFrames(81);
             return resultVideo(CreateNode("Wan22ImageToVideoLatent", new JObject()
             {
                 ["batch_size"] = batchSize,
@@ -487,7 +487,7 @@ public partial class WorkflowGenerator
         }
         else if (IsHunyuanVideo15()) // TODO: use VAE Family
         {
-            int frames = UserInput.Get(T2IParamTypes.Text2VideoFrames, 73);
+            int frames = MainVideoFrames(73);
             return resultVideo(CreateNode("EmptyHunyuanVideo15Latent", new JObject()
             {
                 ["batch_size"] = batchSize,
@@ -503,7 +503,7 @@ public partial class WorkflowGenerator
             {
                 frames = 81;
             }
-            frames = IsKandinsky5ImgLite() ? 1 : UserInput.Get(T2IParamTypes.Text2VideoFrames, frames);
+            frames = IsKandinsky5ImgLite() ? 1 : MainVideoFrames(frames);
             return resultVideo(CreateNode("EmptyHunyuanLatentVideo", new JObject()
             {
                 ["batch_size"] = batchSize,
@@ -514,7 +514,7 @@ public partial class WorkflowGenerator
         }
         else if (IsNvidiaCosmos1()) // TODO: use VAE Family
         {
-            int frames = UserInput.Get(T2IParamTypes.Text2VideoFrames, 121);
+            int frames = MainVideoFrames(121);
             return resultVideo(CreateNode("EmptyCosmosLatentVideo", new JObject()
             {
                 ["batch_size"] = batchSize,

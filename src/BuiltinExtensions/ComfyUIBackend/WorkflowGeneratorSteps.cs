@@ -1311,7 +1311,7 @@ public class WorkflowGeneratorSteps
             {
                 int width = g.UserInput.GetImageWidth();
                 int height = g.UserInput.GetImageHeight();
-                int frames = g.UserInput.Get(T2IParamTypes.Text2VideoFrames, 81);
+                int frames = g.MainVideoFrames(81);
                 string vaceNode = g.CreateNode("WanVaceToVideo", new JObject()
                 {
                     ["positive"] = g.FinalPrompt,
@@ -2059,7 +2059,7 @@ public class WorkflowGeneratorSteps
                 return;
             }
             // TODO: This is a weird hack.
-            bool willHaveFollowupVideo = g.UserInput.TryGet(T2IParamTypes.VideoModel, out _) || g.UserInput.Get(T2IParamTypes.Prompt, "").Contains("<extend:");
+            bool willHaveFollowupVideo = (g.UserInput.TryGet(T2IParamTypes.VideoModel, out _) && !g.IsImageToVideoUsingMainModel()) || g.UserInput.Get(T2IParamTypes.Prompt, "").Contains("<extend:");
             // Heuristic check for if this is an Init Image with no further processing, ie the initial image save is redundant because we're just wanting to extend a presaved image to a video
             bool formedFromSingleImage = g.UserInput.Get(T2IParamTypes.InitImageCreativity, -1) == 0 && !g.UserInput.Get(T2IParamTypes.OutputIntermediateImages, false) && !g.UserInput.TryGet(T2IParamTypes.RefinerMethod, out _);
             string nodeId = "9";
@@ -2080,7 +2080,8 @@ public class WorkflowGeneratorSteps
         #region Image To Video
         AddStep(g =>
         {
-            if (g.UserInput.TryGet(T2IParamTypes.VideoModel, out T2IModel vidModel))
+            // If the video model is the main model itself, the main pass has already generated the video (see IsImageToVideoUsingMainModel).
+            if (g.UserInput.TryGet(T2IParamTypes.VideoModel, out T2IModel vidModel) && !g.IsImageToVideoUsingMainModel())
             {
                 int? frames = g.UserInput.TryGet(T2IParamTypes.VideoFrames, out int framesRaw) ? framesRaw : null;
                 int? videoFps = g.UserInput.TryGet(T2IParamTypes.VideoFPS, out int fpsRaw) ? fpsRaw : null;
@@ -2444,7 +2445,7 @@ public class WorkflowGeneratorSteps
                 }
                 if (g.UserInput.TryGet(ComfyUIBackendExtension.VideoFrameInterpolationMethod, out string method)
                     && g.UserInput.TryGet(ComfyUIBackendExtension.VideoFrameInterpolationMultiplier, out int mult) && mult > 1
-                    && g.UserInput.Get(T2IParamTypes.Text2VideoFrames, 99) > 1)
+                    && g.MainVideoFrames(99) > 1)
                 {
                     g.SaveOptionalIntermediate();
                     JArray newInterp = g.DoInterpolation(g.CurrentMedia.Path, method, mult);
